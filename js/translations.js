@@ -24,6 +24,7 @@ window.TRANSLATIONS = {
     "menu.close": "Close menu",
     "lang.label": "Choose language",
 
+    "home.eyebrow": "Personal website",
     "home.title": "Hi, I am Madina Sakpanova",
     "home.intro": "I am a 3rd-year Information Systems student at KBTU.",
     "home.goal": "I want to become a game developer or work in the 3D field.",
@@ -31,6 +32,7 @@ window.TRANSLATIONS = {
     "home.btnContact": "Contact me",
     "home.avatar": "Avatar with the initials MS",
 
+    "education.eyebrow": "About my studies",
     "education.title": "Education",
     "education.uniLabel": "University",
     "education.uniName": "KBTU — Kazakh-British Technical University",
@@ -48,6 +50,7 @@ window.TRANSLATIONS = {
     "subjects.stats.name": "Statistics",
     "subjects.stats.text": "Basic methods to analyze data.",
 
+    "hobbies.eyebrow": "About me",
     "hobbies.title": "Hobbies and achievements",
     "hobbies.subtitle": "Hobbies",
     "hobbies.games": "Video games",
@@ -118,6 +121,7 @@ window.TRANSLATIONS = {
     "achievements.kangaroo": "Kangaroo",
     "achievements.pony": "PONY",
 
+    "projects.eyebrow": "My projects",
     "projects.title": "Projects",
     "projects.p1.tag": "Web security",
     "projects.p1.title": "PortSwigger Web Security Academy",
@@ -131,11 +135,13 @@ window.TRANSLATIONS = {
     "projects.p3.text": "I make small games as a hobby.",
     "newTab": "(opens in a new tab)",
 
+    "plans.eyebrow": "What is next",
     "plans.title": "Future plans",
     "plans.text": "My goal is to become a game developer or to work in the 3D field.",
     "plans.games": "Game development",
     "plans.3d": "3D field",
 
+    "contact.eyebrow": "Get in touch",
     "contact.title": "Contact",
     "contact.intro": "Write to me by email or use the form.",
     "contact.emailLabel": "Email",
@@ -185,6 +191,7 @@ window.TRANSLATIONS = {
     "menu.close": "Закрыть меню",
     "lang.label": "Выберите язык",
 
+    "home.eyebrow": "Личный сайт",
     "home.title": "Привет, я Мадина Сакпанова",
     "home.intro": "Я студентка 3 курса КБТУ, специальность «Информационные системы».",
     "home.goal": "Я хочу стать разработчиком игр или работать в сфере 3D.",
@@ -192,6 +199,7 @@ window.TRANSLATIONS = {
     "home.btnContact": "Связаться со мной",
     "home.avatar": "Аватар с инициалами MS",
 
+    "education.eyebrow": "О моей учёбе",
     "education.title": "Образование",
     "education.uniLabel": "Университет",
     "education.uniName": "КБТУ — Казахстанско-Британский технический университет",
@@ -209,6 +217,7 @@ window.TRANSLATIONS = {
     "subjects.stats.name": "Статистика",
     "subjects.stats.text": "Базовые методы анализа данных.",
 
+    "hobbies.eyebrow": "Обо мне",
     "hobbies.title": "Хобби и достижения",
     "hobbies.subtitle": "Хобби",
     "hobbies.games": "Видеоигры",
@@ -279,6 +288,7 @@ window.TRANSLATIONS = {
     "achievements.kangaroo": "Кенгуру",
     "achievements.pony": "PONY",
 
+    "projects.eyebrow": "Мои проекты",
     "projects.title": "Проекты",
     "projects.p1.tag": "Веб-безопасность",
     "projects.p1.title": "PortSwigger Web Security Academy",
@@ -292,11 +302,13 @@ window.TRANSLATIONS = {
     "projects.p3.text": "Я создаю небольшие игры как хобби.",
     "newTab": "(откроется в новой вкладке)",
 
+    "plans.eyebrow": "Что дальше",
     "plans.title": "Планы на будущее",
     "plans.text": "Моя цель — стать разработчиком игр или работать в сфере 3D.",
     "plans.games": "Разработка игр",
     "plans.3d": "Сфера 3D",
 
+    "contact.eyebrow": "Связь со мной",
     "contact.title": "Контакты",
     "contact.intro": "Напишите мне на почту или через форму.",
     "contact.emailLabel": "Почта",
@@ -346,6 +358,7 @@ window.TRANSLATIONS = {
     "menu.close": "Мәзірді жабу",
     "lang.label": "Тілді таңдаңыз",
 
+    "home.eyebrow": "Жеке сайт",
     "home.title": "Сәлем, мен Мадина Сакпановамын",
     "home.intro": "Мен ҚБТУ-дың «Ақпараттық жүйелер» мамандығының 3-курс студентімін.",
     "home.goal": "Мен ойын әзірлеушісі болғым немесе 3D саласында жұмыс істегім келеді.",
@@ -353,6 +366,7 @@ window.TRANSLATIONS = {
     "home.btnContact": "Маған жазу",
     "home.avatar": "MS бас әріптері бар аватар",
 
+    "education.eyebrow": "Оқуым туралы",
     "education.title": "Білім",
     "education.uniLabel": "Университет",
     "education.uniName": "ҚБТУ — Қазақстан-Британ техникалық университеті",
@@ -370,6 +384,7 @@ window.TRANSLATIONS = {
     "subjects.stats.name": "Статистика",
     "subjects.stats.text": "Деректерді талдаудың негізгі әдістері.",
 
+    "hobbies.eyebrow": "Мен туралы",
     "hobbies.title": "Хоббилер мен жетістіктер",
     "hobbies.subtitle": "Хоббилер",
     "hobbies.games": "Бейне ойындар",
@@ -440,6 +455,7 @@ window.TRANSLATIONS = {
     "achievements.kangaroo": "«Кенгуру»",
     "achievements.pony": "PONY",
 
+    "projects.eyebrow": "Менің жобаларым",
     "projects.title": "Жобалар",
     "projects.p1.tag": "Веб-қауіпсіздік",
     "projects.p1.title": "PortSwigger Web Security Academy",
@@ -453,11 +469,13 @@ window.TRANSLATIONS = {
     "projects.p3.text": "Хобби ретінде шағын ойындар жасаймын.",
     "newTab": "(жаңа қойындыда ашылады)",
 
+    "plans.eyebrow": "Әрі қарай",
     "plans.title": "Болашақ жоспарлар",
     "plans.text": "Менің мақсатым — ойын әзірлеушісі болу немесе 3D саласында жұмыс істеу.",
     "plans.games": "Ойын әзірлеу",
     "plans.3d": "3D саласы",
 
+    "contact.eyebrow": "Хабарласу",
     "contact.title": "Байланыс",
     "contact.intro": "Маған электрондық пошта арқылы немесе форма арқылы жазыңыз.",
     "contact.emailLabel": "Пошта",
