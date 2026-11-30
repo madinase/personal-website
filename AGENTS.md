@@ -1,0 +1,165 @@
+# AGENTS.md
+
+Instructions for AI coding agents (and people) who work on this project.
+Read this file before you change any code.
+
+## 1. Project scope
+
+Personal website of **Sakpanova Madina**, 3rd-year Information Systems student at KBTU.
+Course assignment: **TSIS #01 – Software Engineering** (vibe-coded website). Deadline: 06.12.2026.
+
+**In scope**
+- One static page with sections: Home, Education (with subjects), Hobbies and achievements
+  (with the "Guess the country" quiz), Projects, Future plans, Contact
+- Three languages: Kazakh (`kk`), Russian (`ru`), English (`en`), with a switcher in the header
+- Responsive design from 360 px to 1920 px; hamburger menu below 768 px
+- Contact form with validation that opens the visitor's email app (`mailto:`)
+- Hosting on InfinityFree with HTTPS
+
+**Out of scope (do not add)**
+- Login, database, backend code, admin panel
+- Blog, comments
+- Paid domain, paid services
+- Frameworks (React, Vue, Bootstrap, jQuery, Tailwind) and build tools (npm scripts, Webpack, Vite)
+- Analytics, trackers, cookies
+
+## 2. File structure
+
+```
+index.html            page structure; default texts in English with data-i18n keys
+css/style.css         colors, layout, responsive design, focus styles, animations
+js/translations.js    ALL texts in kk, ru, en (window.TRANSLATIONS)
+js/i18n.js            language switcher, saves language in localStorage (window.I18n)
+js/nav.js             hamburger menu (aria-expanded, Esc to close)
+js/form.js            contact form validation + mailto link
+js/quiz.js            "Guess the country" mini-game (SVG flags, 5 questions)
+js/effects.js         sakura petals + fade-in on scroll (off with reduced motion)
+README.md             project description for people
+AGENTS.md             this file
+```
+
+Script order at the end of `index.html` (all with `defer`) must stay:
+`translations.js` → `i18n.js` → `nav.js` → `form.js` → `quiz.js` → `effects.js`.
+
+## 3. How to run locally
+
+Option A: double-click `index.html`.
+
+Option B (closer to real hosting):
+
+```
+python -m http.server 8000
+```
+
+Open http://localhost:8000.
+
+Deploy: upload all files and folders to the `htdocs` folder on InfinityFree, keep the same structure,
+turn on the free SSL certificate.
+
+There is no build step. The files in the repository are exactly the files on the server.
+
+## 4. Coding conventions
+
+### General
+- Plain HTML5, CSS3 and JavaScript (ES5/ES2015 level, no modules, no build tools).
+- Every JS file is wrapped in an IIFE: `(function () { "use strict"; ... })();`
+- One JS file = one job. Do not mix menu, form, quiz and effects code.
+- Use only free resources with open licenses. Add every new resource to the license table in `README.md`.
+- Keep comments short and in simple English.
+
+### Texts and translations
+- **All visible texts live in `js/translations.js`.** Never hard-code a text only in JS.
+- Every key must exist in **all three** languages: `en`, `ru`, `kk`. Same key names in each.
+- Key names: `section.item` style, for example `projects.p2.title`, `form.err.emailEmpty`.
+- In HTML, mark text with `data-i18n="key"` and write the English text as default content.
+- Translated attributes: `data-i18n-aria-label`, `data-i18n-alt`, `data-i18n-title`, `data-i18n-content`.
+- If an element contains an icon, put the text in an inner `<span data-i18n="...">`
+  (otherwise `textContent` removes the icon).
+- Variables in texts use `{name}`: `I18n.t("quiz.score", { score: 3, total: 5 })`.
+- Scripts that show texts must listen for language changes: `I18n.onChange(function () { ... })`.
+
+### Security
+- **Use `textContent` only. Never use `innerHTML`, `outerHTML`, `insertAdjacentHTML` or `document.write`**
+  for translated texts or user input.
+- Build new elements with `document.createElement` / `createElementNS`.
+- External links: `target="_blank" rel="noopener noreferrer"` plus hidden text "(opens in a new tab)".
+- No secrets (passwords, API keys, tokens) in the repository.
+- The form must not send data to any server. Only `mailto:`.
+
+### Privacy (NFR-04)
+- Do not publish: phone, home address, date of birth, grades, GPA, ID numbers,
+  certificate scans, names or photos of teammates.
+- Certificates: titles only.
+- `localStorage` stores only the language (`lang` = `kk` | `ru` | `en`).
+  Always wrap `localStorage` in `try/catch`.
+
+### Accessibility (NFR-03)
+- Semantic tags: `header`, `nav`, `main`, `section`, `article`, `footer`. Only **one `h1`**.
+- Headings go in order (`h2` for sections, `h3` inside, `h4` inside cards).
+- Every section has `aria-labelledby` pointing to its heading.
+- Keep the skip link ("Skip to main content") as the first focusable element.
+- Every interactive element is a real `<a>` or `<button>` and works with Tab and Enter.
+- Focus must always be visible (`:focus-visible` outline). Never remove it.
+- Text contrast at least **4.5:1**. Use the colors from `:root` in `style.css`; check new colors.
+- Decorative icons: `aria-hidden="true" focusable="false"`. Meaningful images: `role="img"` + `aria-label`.
+- Hamburger uses `aria-expanded` and `aria-controls`; language buttons use `aria-pressed`.
+- `<html lang>` must match the current language (`i18n.js` does this).
+- Form fields: `<label for>`, error text connected with `aria-describedby`, `aria-invalid` on errors.
+- Respect `prefers-reduced-motion`: no petals, no fade-in, no floating avatar.
+- Touch targets at least 44 × 44 px.
+
+### CSS
+- Mobile first: base styles for small screens, `@media (min-width: ...)` for bigger ones.
+- Breakpoint for the hamburger menu: **768 px**.
+- Use CSS variables from `:root`. Do not add new colors without a contrast check.
+- No horizontal scroll at 360 px.
+
+### Performance (NFR-06)
+- Images at most 200 KB, prefer WebP or SVG. (Current version uses no image files.)
+- No new external libraries. Load fonts with `display=swap`.
+- Lighthouse Performance at least 80.
+
+## 5. Acceptance criteria (must pass before every release)
+
+| ID | User story | Test | Expected result |
+|---|---|---|---|
+| AC-01 | US-01 Change language | Click "ҚАЗ" | All texts, buttons, form labels, quiz and the page title change to Kazakh |
+| AC-02 | US-01 Change language | Choose "РУС", reload the page | The page stays in Russian |
+| AC-03 | US-02 Teacher sees education | Click "Education" in the menu | Section shows KBTU, Information Systems, 3rd year, School No.15 named after K. Azerbayev |
+| AC-04 | US-03 Recruiter sees projects | Open "Projects" | At least 3 projects with descriptions; links are safe (`noopener noreferrer`) |
+| AC-05 | US-04 Mobile layout | Width 360 px | No horizontal scroll; menu is a hamburger |
+| AC-06 | US-05 Contact Madina | Submit empty form or wrong email | Error messages appear in the current language |
+| AC-07 | US-05 Contact Madina | Fill all fields correctly, submit | Email app opens with a prepared message to m_sakpanova@kbtu.kz |
+| AC-08 | US-06 Accessible navigation | Use only the Tab key | Every link and button is reached; focus is visible |
+| AC-09 | US-06 Accessible navigation | Use a screen reader | Avatar, icons and flags have meaningful labels or are hidden as decoration |
+| AC-10 | US-07 Privacy info | Open "Contact" | Short privacy statement is shown in the current language |
+| AC-11 | US-08 Play quiz | Start the quiz, choose an answer | The site shows if the answer is correct (and the right answer if not); after 5 questions the score is shown with "Play again" |
+| AC-12 | US-08 Play quiz | Play the whole quiz with keyboard only (Tab, Enter) | All buttons work; after an answer focus moves to "Next question"; the result is reached |
+
+User stories:
+- US-01 As a visitor, I want to change the language, so that I can read the site in KK/RU/EN.
+- US-02 As a teacher, I want to see Madina's education.
+- US-03 As a recruiter, I want to see Madina's projects.
+- US-04 As a mobile user, I want the site to work on my phone.
+- US-05 As a visitor, I want to contact Madina safely.
+- US-06 As a keyboard or screen-reader user, I want to navigate the site.
+- US-07 As a visitor, I want to know how my data is used.
+- US-08 As a visitor, I want to play a short "Guess the country" quiz, so that I can see one of Madina's hobbies in an interactive way.
+
+## 6. Manual test checklist
+
+1. Open the site at 360, 768, 1280 and 1920 px in Chrome, Firefox and Edge (and a phone if possible).
+2. Switch to each language; look for any English text left in KK/RU (missing key).
+3. Reload the page; the language must stay the same.
+4. Open browser DevTools → Console: there must be no errors.
+5. Run Lighthouse (Performance ≥ 80, Accessibility ≥ 90).
+6. Turn on "reduce motion" in the OS settings; petals and animations must stop.
+7. Check all AC-01 … AC-12 from the table above.
+
+## 7. How to add a new text or section
+
+1. Add the HTML in `index.html` with `data-i18n` keys and English default text.
+2. Add the keys to `en`, `ru` and `kk` in `js/translations.js`.
+3. For a new section: add `id`, `aria-labelledby`, class `section reveal`, and a menu link in the header.
+4. Check the AC table and the manual test checklist again.
+5. Update `README.md` (and this file) if the structure changes.

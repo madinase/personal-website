@@ -29,6 +29,7 @@ js/form.js            contact form validation and mailto link
 js/quiz.js            "Guess the country" mini-game
 js/effects.js         sakura petals and fade-in on scroll
 README.md             this file
+AGENTS.md             rules and acceptance criteria for AI agents and developers
 ```
 
 ## How to run locally
