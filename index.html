@@ -94,14 +94,16 @@
 
         <div class="section-body">
           <div class="grid grid--2">
-            <article class="card">
-              <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/> <path d="M22 10v6"/> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></div>
+            <article class="card card--media">
+              <img class="card-photo card-photo--kbtu" src="images/kbtu.webp" width="800" height="314" loading="lazy" decoding="async"
+                   alt="Main building of KBTU in Almaty with columns" data-i18n-alt="education.kbtuAlt">
               <p class="card-label" data-i18n="education.uniLabel">University</p>
               <h3 data-i18n="education.uniName">KBTU — Kazakh-British Technical University</h3>
               <p data-i18n="education.uniMajor">Information Systems, 3rd year</p>
             </article>
-            <article class="card">
-              <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 21v-3a2 2 0 0 0-4 0v3"/> <path d="M18 4.933V21"/> <path d="m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6"/> <path d="m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11"/> <path d="M6 4.933V21"/> <circle cx="12" cy="9" r="2"/></svg></div>
+            <article class="card card--media">
+              <img class="card-photo" src="images/school.webp" width="800" height="450" loading="lazy" decoding="async"
+                   alt="Building of School No.15 named after K. Azerbayev" data-i18n-alt="education.schoolAlt">
               <p class="card-label" data-i18n="education.schoolLabel">School</p>
               <h3 data-i18n="education.schoolName">School No.15 named after K. Azerbayev</h3>
             </article>
@@ -111,23 +113,51 @@
           <div class="grid grid--2 pastel-cards">
             <article class="card card--small">
               <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"/> <rect x="2" y="16" width="6" height="6" rx="1"/> <rect x="9" y="2" width="6" height="6" rx="1"/> <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/> <path d="M12 12V8"/></svg></div>
-              <h4 data-i18n="subjects.networks.name">Computer Networks</h4>
+              <h4 id="subj-networks-title" data-i18n="subjects.networks.name">Computer Networks</h4>
               <p data-i18n="subjects.networks.text">My favorite lectures. I learned how the internet and networks work.</p>
+              <button class="toggle-btn" type="button" data-accordion
+                      aria-expanded="false" aria-controls="subj-networks-more" aria-describedby="subj-networks-title">
+                <span data-i18n="toggle.more">Show more</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="more-text" id="subj-networks-more" hidden>
+                <p data-i18n="subjects.networks.more">We studied how computer networks work: IP addresses, the TCP/IP model and its layers. This was my favorite course.</p>
+              </div>
             </article>
             <article class="card card--small">
               <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M3 9h18"/> <path d="M3 15h18"/> <path d="M9 3v18"/> <path d="M15 3v18"/></svg></div>
-              <h4 data-i18n="subjects.algebra.name">Linear Algebra</h4>
+              <h4 id="subj-algebra-title" data-i18n="subjects.algebra.name">Linear Algebra</h4>
               <p data-i18n="subjects.algebra.text">I really enjoyed solving matrix problems.</p>
+              <button class="toggle-btn" type="button" data-accordion
+                      aria-expanded="false" aria-controls="subj-algebra-more" aria-describedby="subj-algebra-title">
+                <span data-i18n="toggle.more">Show more</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="more-text" id="subj-algebra-more" hidden>
+                <p data-i18n="subjects.algebra.more">We studied matrices and how to solve problems with them. I really love this subject.</p>
+              </div>
             </article>
             <article class="card card--small">
               <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/> <path d="M3 5V19A9 3 0 0 0 21 19V5"/> <path d="M3 12A9 3 0 0 0 21 12"/></svg></div>
-              <h4 data-i18n="subjects.data.name">Data Storage and Analysis</h4>
+              <h4 id="subj-data-title" data-i18n="subjects.data.name">Data Storage and Analysis</h4>
               <p data-i18n="subjects.data.text">I learned how data is stored and analyzed in databases.</p>
+              <button class="toggle-btn" type="button" data-accordion
+                      aria-expanded="false" aria-controls="subj-data-more" aria-describedby="subj-data-title">
+                <span data-i18n="toggle.more">Show more</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="more-text" id="subj-data-more" hidden>
+                <p data-i18n="subjects.data.more">We studied how data is stored and analyzed, for example correlation between values.</p>
+              </div>
             </article>
             <article class="card card--small">
               <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v16a2 2 0 0 0 2 2h16"/> <path d="M18 17V9"/> <path d="M13 17V5"/> <path d="M8 17v-3"/></svg></div>
-              <h4 data-i18n="subjects.stats.name">Statistics</h4>
+              <h4 id="subj-stats-title" data-i18n="subjects.stats.name">Statistics</h4>
               <p data-i18n="subjects.stats.text">Basic methods to analyze data.</p>
+              <button class="toggle-btn" type="button" data-accordion
+                      aria-expanded="false" aria-controls="subj-stats-more" aria-describedby="subj-stats-title">
+                <span data-i18n="toggle.more">Show more</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="more-text" id="subj-stats-more" hidden>
+                <p data-i18n="subjects.stats.more">We studied statistical tests, such as the t-test and z-test.</p>
+              </div>
             </article>
           </div>
         </div>
@@ -144,14 +174,104 @@
 
         <div class="section-body">
           <h3 class="sub-title sub-title--first" data-i18n="hobbies.subtitle">Hobbies</h3>
+          <ul class="flip-list">
+            <li class="flip" data-flip>
+              <div class="flip-inner">
+                <div class="flip-face flip-front">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="6" x2="10" y1="11" y2="11"/> <line x1="8" x2="8" y1="9" y2="13"/> <line x1="15" x2="15.01" y1="12" y2="12"/> <line x1="18" x2="18.01" y1="10" y2="10"/> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>
+                  <span class="flip-name" data-i18n="hobbies.games">Video games</span>
+                  <button class="toggle-btn" type="button" data-flip-open aria-expanded="false" aria-controls="flip-games-back">
+                    <span data-i18n="toggle.more">Show more</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/> <path d="M21 3v5h-5"/></svg>
+                  </button>
+                </div>
+                <div class="flip-face flip-back" id="flip-games-back">
+                  <p class="flip-title" data-i18n="hobbies.games.backTitle">My favorite games</p>
+                  <ul class="flip-items">
+                    <li data-i18n="hobbies.games.1">Red Dead Redemption 2</li>
+                    <li data-i18n="hobbies.games.2">Cyberpunk 2077</li>
+                    <li data-i18n="hobbies.games.3">Uncharted 4: A Thief's End</li>
+                    <li data-i18n="hobbies.games.4">The Last of Us</li>
+                    <li data-i18n="hobbies.games.5">Detroit: Become Human</li>
+                    <li data-i18n="hobbies.games.6">Clair Obscur: Expedition 33</li>
+                  </ul>
+                  <button class="toggle-btn" type="button" data-flip-close>
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/> <path d="M19 12H5"/></svg><span data-i18n="toggle.back">Back</span>
+                  </button>
+                </div>
+              </div>
+            </li>
+            <li class="flip" data-flip>
+              <div class="flip-inner">
+                <div class="flip-face flip-front">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"/> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg>
+                  <span class="flip-name" data-i18n="hobbies.books">Reading books</span>
+                  <button class="toggle-btn" type="button" data-flip-open aria-expanded="false" aria-controls="flip-books-back">
+                    <span data-i18n="toggle.more">Show more</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/> <path d="M21 3v5h-5"/></svg>
+                  </button>
+                </div>
+                <div class="flip-face flip-back" id="flip-books-back">
+                  <p class="flip-title" data-i18n="hobbies.books.backTitle">My favorite books</p>
+                  <ul class="flip-items">
+                    <li data-i18n="hobbies.books.1">Jules Verne — Twenty Thousand Leagues Under the Seas</li>
+                    <li data-i18n="hobbies.books.2">Jack London — Martin Eden</li>
+                    <li data-i18n="hobbies.books.3">Stephen King — Night Shift (short stories)</li>
+                    <li data-i18n="hobbies.books.4">Fyodor Dostoevsky — Crime and Punishment</li>
+                    <li data-i18n="hobbies.books.5">Valentin Rasputin — French Lessons</li>
+                  </ul>
+                  <button class="toggle-btn" type="button" data-flip-close>
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/> <path d="M19 12H5"/></svg><span data-i18n="toggle.back">Back</span>
+                  </button>
+                </div>
+              </div>
+            </li>
+            <li class="flip" data-flip>
+              <div class="flip-inner">
+                <div class="flip-face flip-front">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/> <path d="M20 2v4"/> <path d="M22 4h-4"/> <circle cx="4" cy="20" r="2"/></svg>
+                  <span class="flip-name" data-i18n="hobbies.anime">Anime</span>
+                  <button class="toggle-btn" type="button" data-flip-open aria-expanded="false" aria-controls="flip-anime-back">
+                    <span data-i18n="toggle.more">Show more</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/> <path d="M21 3v5h-5"/></svg>
+                  </button>
+                </div>
+                <div class="flip-face flip-back" id="flip-anime-back">
+                  <p class="flip-title" data-i18n="hobbies.anime.backTitle">My favorite anime</p>
+                  <ul class="flip-items">
+                    <li data-i18n="hobbies.anime.1">Naruto</li>
+                    <li data-i18n="hobbies.anime.2">Attack on Titan</li>
+                    <li data-i18n="hobbies.anime.3">Dr. Stone</li>
+                    <li data-i18n="hobbies.anime.4">Howl's Moving Castle</li>
+                    <li data-i18n="hobbies.anime.5">Spirited Away</li>
+                    <li data-i18n="hobbies.anime.6">Kiki's Delivery Service</li>
+                    <li data-i18n="hobbies.anime.7">Demon Slayer</li>
+                  </ul>
+                  <button class="toggle-btn" type="button" data-flip-close>
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/> <path d="M19 12H5"/></svg><span data-i18n="toggle.back">Back</span>
+                  </button>
+                </div>
+              </div>
+            </li>
+            <li class="flip" data-flip>
+              <div class="flip-inner">
+                <div class="flip-face flip-front">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 17a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2Z"/> <path d="M6 15v-2"/> <path d="M12 15V9"/> <circle cx="12" cy="6" r="3"/></svg>
+                  <span class="flip-name" data-i18n="hobbies.making">Making my own small games</span>
+                  <button class="toggle-btn" type="button" data-flip-open aria-expanded="false" aria-controls="flip-making-back">
+                    <span data-i18n="toggle.more">Show more</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/> <path d="M21 3v5h-5"/></svg>
+                  </button>
+                </div>
+                <div class="flip-face flip-back" id="flip-making-back">
+                  <p class="flip-title" data-i18n="hobbies.making.back">I make games in Unity</p>
+                  <button class="toggle-btn" type="button" data-flip-close>
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/> <path d="M19 12H5"/></svg><span data-i18n="toggle.back">Back</span>
+                  </button>
+                </div>
+              </div>
+            </li>
+          </ul>
           <ul class="hobby-list pastel-cards">
-            <li class="hobby"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="6" x2="10" y1="11" y2="11"/> <line x1="8" x2="8" y1="9" y2="13"/> <line x1="15" x2="15.01" y1="12" y2="12"/> <line x1="18" x2="18.01" y1="10" y2="10"/> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg><span data-i18n="hobbies.games">Video games</span></li>
             <li class="hobby"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12.296 3.464 3.02 3.956"/> <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/> <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/> <path d="m6.18 5.276 3.1 3.899"/></svg><span data-i18n="hobbies.films">Films and series</span></li>
-            <li class="hobby"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/> <path d="M20 2v4"/> <path d="M22 4h-4"/> <circle cx="4" cy="20" r="2"/></svg><span data-i18n="hobbies.anime">Anime</span></li>
             <li class="hobby"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12q2.5 2 5 0t5 0 5 0 5 0"/> <path d="M2 19q2.5 2 5 0t5 0 5 0 5 0"/> <path d="M2 5q2.5 2 5 0t5 0 5 0 5 0"/></svg><span data-i18n="hobbies.swimming">Swimming</span></li>
-            <li class="hobby"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 17a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2Z"/> <path d="M6 15v-2"/> <path d="M12 15V9"/> <circle cx="12" cy="6" r="3"/></svg><span data-i18n="hobbies.making">Making my own small games</span></li>
             <li class="hobby"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/> <path d="M15 5.764v15"/> <path d="M9 3.236v15"/></svg><span data-i18n="hobbies.map">Guessing countries on a map</span></li>
-            <li class="hobby"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"/> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg><span data-i18n="hobbies.books">Reading books</span></li>
           </ul>
 
           <div class="quiz-card card">
@@ -194,25 +314,40 @@
             <article class="card project">
               <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/> <path d="m9 12 2 2 4-4"/></svg></div>
               <p class="card-label" data-i18n="projects.p1.tag">Web security</p>
-              <h3 data-i18n="projects.p1.title">PortSwigger Web Security Academy</h3>
+              <h3 id="p1-title" data-i18n="projects.p1.title">PortSwigger Web Security Academy</h3>
               <p data-i18n="projects.p1.text">I completed all assigned labs about SQL injection and other web vulnerabilities.</p>
+              <div class="card-actions">
+              <button class="btn btn--primary btn--small" type="button" data-modal="modal-p1" aria-haspopup="dialog" aria-describedby="p1-title">
+                <span data-i18n="projects.more">More details</span>
+              </button>
+              </div>
             </article>
             <article class="card project">
               <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/> <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/> <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></svg></div>
               <p class="card-label" data-i18n="projects.p2.tag">Team project · Frontend</p>
-              <h3 data-i18n="projects.p2.title">Steam-like web store</h3>
+              <h3 id="p2-title" data-i18n="projects.p2.title">Steam-like web store</h3>
               <p data-i18n="projects.p2.text">Team project in the Web Development course. I was the frontend developer.</p>
-              <a class="btn btn--outline btn--small" href="https://github.com/Elsa-Yanke/web-dev-project-2026"
-                 target="_blank" rel="noopener noreferrer">
-                <span data-i18n="projects.p2.link">View on GitHub</span>
-                <span class="visually-hidden" data-i18n="newTab">(opens in a new tab)</span>
-              </a>
+              <div class="card-actions">
+              <button class="btn btn--primary btn--small" type="button" data-modal="modal-p2" aria-haspopup="dialog" aria-describedby="p2-title">
+                <span data-i18n="projects.more">More details</span>
+              </button>
+                <a class="btn btn--outline btn--small" href="https://github.com/Elsa-Yanke/web-dev-project-2026"
+                   target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="projects.p2.link">View on GitHub</span>
+                  <span class="visually-hidden" data-i18n="newTab">(opens in a new tab)</span>
+                </a>
+              </div>
             </article>
             <article class="card project">
               <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 17a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2Z"/> <path d="M6 15v-2"/> <path d="M12 15V9"/> <circle cx="12" cy="6" r="3"/></svg></div>
               <p class="card-label" data-i18n="projects.p3.tag">Hobby</p>
-              <h3 data-i18n="projects.p3.title">My own games</h3>
+              <h3 id="p3-title" data-i18n="projects.p3.title">My own games</h3>
               <p data-i18n="projects.p3.text">I make small games as a hobby.</p>
+              <div class="card-actions">
+              <button class="btn btn--primary btn--small" type="button" data-modal="modal-p3" aria-haspopup="dialog" aria-describedby="p3-title">
+                <span data-i18n="projects.more">More details</span>
+              </button>
+              </div>
             </article>
           </div>
         </div>
@@ -307,6 +442,36 @@
         </div>
       </div>
     </section>
+
+    <!-- ===== PROJECT DETAILS (modal windows, opened by modal.js) ===== -->
+    <dialog class="modal" id="modal-p1" aria-labelledby="modal-p1-title" aria-describedby="modal-p1-text" aria-modal="true">
+      <div class="modal-box">
+        <button class="modal-close" type="button" data-modal-close aria-label="Close" data-i18n-aria-label="modal.close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button>
+        <p class="eyebrow" data-i18n="projects.p1.tag">Web security</p>
+        <h2 class="modal-title" id="modal-p1-title" data-i18n="projects.p1.title">PortSwigger Web Security Academy</h2>
+        <p class="modal-text" id="modal-p1-text" data-i18n="projects.p1.more">I completed all assigned labs of the Web Security Academy. I practiced finding and exploiting web vulnerabilities such as SQL injection in a safe training environment.</p>
+      </div>
+    </dialog>
+    <dialog class="modal" id="modal-p2" aria-labelledby="modal-p2-title" aria-describedby="modal-p2-text" aria-modal="true">
+      <div class="modal-box">
+        <button class="modal-close" type="button" data-modal-close aria-label="Close" data-i18n-aria-label="modal.close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button>
+        <p class="eyebrow" data-i18n="projects.p2.tag">Team project · Frontend</p>
+        <h2 class="modal-title" id="modal-p2-title" data-i18n="projects.p2.title">Steam-like web store</h2>
+        <p class="modal-text" id="modal-p2-text" data-i18n="projects.p2.more">A team project from the Web Development course. I was the frontend developer: I built the pages and the user interface.</p>
+        <a class="btn btn--primary" href="https://github.com/Elsa-Yanke/web-dev-project-2026" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon--brand" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span data-i18n="projects.p2.link">View on GitHub</span>
+          <span class="visually-hidden" data-i18n="newTab">(opens in a new tab)</span>
+        </a>
+      </div>
+    </dialog>
+    <dialog class="modal" id="modal-p3" aria-labelledby="modal-p3-title" aria-describedby="modal-p3-text" aria-modal="true">
+      <div class="modal-box">
+        <button class="modal-close" type="button" data-modal-close aria-label="Close" data-i18n-aria-label="modal.close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button>
+        <p class="eyebrow" data-i18n="projects.p3.tag">Hobby</p>
+        <h2 class="modal-title" id="modal-p3-title" data-i18n="projects.p3.title">My own games</h2>
+        <p class="modal-text" id="modal-p3-text" data-i18n="projects.p3.more">I make small games in Unity as a hobby. I want to grow this into a career in game development or 3D.</p>
+      </div>
+    </dialog>
   </main>
 
   <footer class="site-footer">
@@ -325,6 +490,9 @@
   <script src="js/nav.js" defer></script>
   <script src="js/form.js" defer></script>
   <script src="js/quiz.js" defer></script>
+  <script src="js/accordion.js" defer></script>
+  <script src="js/flip.js" defer></script>
+  <script src="js/modal.js" defer></script>
   <script src="js/effects.js" defer></script>
 </body>
 </html>

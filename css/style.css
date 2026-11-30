@@ -700,8 +700,17 @@ html:not(.js) .menu {
   font-size: 1.1rem;
 }
 
-.project .btn {
-  margin-top: 8px;
+.project {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 12px;
 }
 
 .tag-list {
@@ -1125,6 +1134,311 @@ html:not(.js) .menu {
   }
 }
 
+/* ---------- 13b. Iteration 2: photos, accordion, flip cards, modal ---------- */
+
+/* Photos on top of the Education cards */
+.card--media {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-photo {
+  display: block;
+  width: calc(100% + 20px);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 2 / 1;           /* the same banner shape for both photos */
+  margin: -10px -10px 20px;
+  object-fit: cover;
+  border-radius: 20px;
+  background: var(--card-lavender); /* color while the photo is loading */
+}
+
+.card-photo--kbtu {
+  object-position: 30% 50%;      /* keep the columns in the picture */
+}
+
+/* Small "Show more" / "Hide" / "Back" buttons */
+.toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 0.45rem 1.1rem;
+  border: 2px solid var(--blue);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--blue);            /* 5.7:1 on white */
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.toggle-btn:hover {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.toggle-btn .icon {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.25s ease;
+}
+
+.toggle-btn[aria-expanded="true"] .icon {
+  transform: rotate(180deg);
+}
+
+/* Accordion text in the subject cards */
+.more-text {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 2px dashed rgba(27, 31, 75, 0.18);
+}
+
+.card .more-text p {
+  color: var(--text);
+}
+
+.card--small {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Flip cards (Hobbies) */
+.flip-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.flip-list > :nth-child(4n + 1) { --face-bg: var(--card-pink); }
+.flip-list > :nth-child(4n + 2) { --face-bg: var(--card-blue); }
+.flip-list > :nth-child(4n + 3) { --face-bg: var(--card-sage); }
+.flip-list > :nth-child(4n + 4) { --face-bg: var(--card-lavender); }
+
+.flip {
+  perspective: 1200px;
+}
+
+.flip-inner {
+  display: grid;                 /* both sides in the same cell: card height = taller side */
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+}
+
+.flip-face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 22px;
+  border-radius: 22px;
+  background: var(--face-bg, var(--white));
+  color: var(--navy);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  /* The side that becomes hidden disappears after half of the turn */
+  transition: visibility 0s linear 0.3s;
+}
+
+.flip-front .icon {
+  width: 56px;
+  height: 56px;
+  padding: 14px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--purple);
+}
+
+.flip-front .toggle-btn .icon {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  background: none;
+  color: currentColor;
+}
+
+.flip-name {
+  font-size: 1.3rem;
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.flip-face .toggle-btn {
+  margin-top: auto;              /* buttons stay at the bottom of the card */
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+  visibility: hidden;
+}
+
+.flip.is-flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip.is-flipped .flip-front {
+  visibility: hidden;
+}
+
+.flip.is-flipped .flip-back {
+  visibility: visible;
+}
+
+/* The side that becomes visible is ready at once, so it can get keyboard focus */
+.flip.is-flipped .flip-back,
+.flip:not(.is-flipped) .flip-front {
+  transition-delay: 0s;
+}
+
+.flip-title {
+  margin: 0;
+  color: var(--purple);          /* 6.2:1 or more on the pastel fills */
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.flip-items {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.flip-items li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.flip-items li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50% 0 50% 0;    /* tiny petal */
+  background: #e9779f;
+}
+
+/* Without JavaScript: no flipping, both sides are shown one after another */
+html:not(.js) .flip-inner {
+  display: block;
+  transform: none;
+}
+
+html:not(.js) .flip-face {
+  visibility: visible;
+  transform: none;
+}
+
+html:not(.js) .flip-face .toggle-btn,
+html:not(.js) [data-accordion] {
+  display: none;
+}
+
+html:not(.js) .more-text[hidden] {
+  display: block;
+}
+
+/* Modal window (project details) */
+.modal {
+  width: min(92vw, 580px);
+  max-height: 88vh;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--text);
+  box-shadow: 0 30px 60px rgba(27, 31, 75, 0.25);
+}
+
+.modal::backdrop {
+  background: rgba(27, 31, 75, 0.55);
+}
+
+.modal-box {
+  position: relative;
+  padding: 40px 28px 30px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.modal-close .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.modal-box > .eyebrow {
+  margin-right: 52px;            /* do not go under the X button */
+}
+
+.modal-title {
+  margin-bottom: 1rem;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  font-weight: 900;
+}
+
+.modal-text {
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+}
+
+.modal .btn .icon {
+  width: 20px;
+  height: 20px;
+}
+
+body.modal-open {
+  overflow: hidden;              /* the page behind does not scroll */
+}
+
+@media (min-width: 768px) {
+  .modal-box {
+    padding: 48px 44px 40px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .modal[open] {
+    animation: modal-in 0.25s ease;
+  }
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+
 /* ---------- 14. Fade-in on scroll ---------- */
 /* Only when JS works; without JS everything is visible */
 .js .reveal {
@@ -1166,5 +1480,12 @@ html:not(.js) .menu {
   .js .reveal {
     opacity: 1;
     transform: none;
+  }
+
+  /* Flip cards: no 3D turn, the sides are just swapped */
+  .flip-inner,
+  .flip.is-flipped .flip-inner,
+  .flip-back {
+    transform: none !important;
   }
 }

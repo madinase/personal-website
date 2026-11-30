@@ -13,6 +13,8 @@ It is a one-page static website in three languages: Kazakh, Russian and English.
 - Language switcher ҚАЗ | РУС | ENG in the header; the choice is saved in `localStorage` (key `lang`)
 - Responsive design from 360 px to 1920 px; hamburger menu below 768 px
 - Mini-game "Guess the country": 5 questions, flags drawn with SVG in code, score and "Play again"
+- Photos of KBTU and School No.15 (own photos, WebP, lazy loading, translated alt text)
+- Subject cards with "Show more" / "Hide" (accordion), flip cards for hobbies, "More details" windows for projects (`<dialog>`)
 - Contact form with validation; on success it opens the visitor's email app (`mailto:`). No data is sent to a server or stored
 - Falling sakura petals and fade-in of sections; both are switched off when the visitor turns on "reduce motion"
 - Accessibility: semantic HTML, one `h1`, skip link, visible focus, `aria-expanded`, `aria-pressed`, correct `lang` attribute, contrast at least 4.5:1
@@ -28,6 +30,11 @@ js/nav.js             hamburger menu on small screens
 js/form.js            contact form validation and mailto link
 js/quiz.js            "Guess the country" mini-game
 js/effects.js         sakura petals and fade-in on scroll
+js/accordion.js       "Show more" / "Hide" on subject cards
+js/flip.js            flip cards in the Hobbies section
+js/modal.js           "More details" windows for projects
+images/kbtu.webp      photo of the KBTU main building (own photo, 68 KB)
+images/school.webp    photo of School No.15 (own photo, 29 KB)
 README.md             this file
 AGENTS.md             rules and acceptance criteria for AI agents and developers
 ```
@@ -75,5 +82,6 @@ Texts are inserted with `textContent`, so HTML tags inside translations are not 
 | Lucide Icons | Interface and hobby icons (inline SVG) | ISC License |
 | Simple Icons | GitHub logo (inline SVG) | CC0 1.0 (GitHub logo is a trademark of GitHub) |
 
-All other design parts (colors, avatar with initials, petals, flag drawings) are made in CSS/JS for this website.
+The two photos in `images/` are the author's own photos.
+All other design parts (colors, avatar with initials, petals, background shapes, flag drawings) are made in CSS/JS for this website.
 No real anime characters, logos or copyrighted images are used.

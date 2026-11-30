@@ -34,12 +34,16 @@ js/nav.js             hamburger menu (aria-expanded, Esc to close)
 js/form.js            contact form validation + mailto link
 js/quiz.js            "Guess the country" mini-game (SVG flags, 5 questions)
 js/effects.js         sakura petals + fade-in on scroll (off with reduced motion)
+js/accordion.js       "Show more" / "Hide" on subject cards (aria-expanded, aria-controls)
+js/flip.js            hobby flip cards (aria-expanded, focus moves to the visible side)
+js/modal.js           project "More details" windows (<dialog>, Esc, X, background click)
+images/               own photos only (kbtu.webp, school.webp), WebP, at most 200 KB each
 README.md             project description for people
 AGENTS.md             this file
 ```
 
 Script order at the end of `index.html` (all with `defer`) must stay:
-`translations.js` → `i18n.js` → `nav.js` → `form.js` → `quiz.js` → `effects.js`.
+`translations.js` → `i18n.js` → `nav.js` → `form.js` → `quiz.js` → `accordion.js` → `flip.js` → `modal.js` → `effects.js`.
 
 ## 3. How to run locally
 
@@ -107,6 +111,12 @@ There is no build step. The files in the repository are exactly the files on the
 - Form fields: `<label for>`, error text connected with `aria-describedby`, `aria-invalid` on errors.
 - Respect `prefers-reduced-motion`: no petals, no fade-in, no floating avatar.
 - Touch targets at least 44 × 44 px.
+- Toggle buttons (accordion, flip cards) are real `<button>`s with `aria-expanded` and `aria-controls`.
+  If the label changes ("Show more" → "Hide"), change the `data-i18n` key of the label, not only the text.
+- Hidden content must not be focusable: use the `hidden` attribute or `visibility: hidden`.
+- Modal windows: `<dialog>` + `showModal()`, `aria-labelledby`, a close button with a translated `aria-label`,
+  Esc closes, background click closes, focus returns to the button that opened the window.
+- Flip cards with reduced motion: no 3D rotation, the sides are only swapped.
 
 ### CSS
 - Mobile first: base styles for small screens, `@media (min-width: ...)` for bigger ones.
@@ -115,7 +125,8 @@ There is no build step. The files in the repository are exactly the files on the
 - No horizontal scroll at 360 px.
 
 ### Performance (NFR-06)
-- Images at most 200 KB, prefer WebP or SVG. (Current version uses no image files.)
+- Images at most 200 KB, prefer WebP or SVG. Every `<img>` has `width`, `height`, `loading="lazy"` and translated `alt` (`data-i18n-alt`).
+- Only the author's own photos. No covers, posters, logos or screenshots of games, books or anime.
 - No new external libraries. Load fonts with `display=swap`.
 - Lighthouse Performance at least 80.
 
