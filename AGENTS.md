@@ -9,8 +9,8 @@ Personal website of **Sakpanova Madina**, 3rd-year Information Systems student a
 Course assignment: **TSIS #01 – Software Engineering** (vibe-coded website). Deadline: 06.12.2026.
 
 **In scope**
-- One static page with sections: Home, Education (with subjects), Hobbies and achievements
-  (with the "Guess the country" quiz), Projects, Future plans, Contact
+- One static page with sections: Home, Education (timeline + subjects), Hobbies and achievements
+  (with the "Guess the country" quiz), Projects, Future plans, Skills playground, Contact
 - Three languages: Kazakh (`kk`), Russian (`ru`), English (`en`), with a switcher in the header
 - Responsive design from 360 px to 1920 px; hamburger menu below 768 px
 - Contact form with validation that opens the visitor's email app (`mailto:`)
@@ -36,16 +36,18 @@ js/quiz.js            "Guess the country" mini-game (SVG flags, 5 questions)
 js/effects.js         grid glow around the mouse + fade-in on scroll (off with reduced motion)
 js/skills-physics.js  skills playground: Matter.js blocks, drag/throw, walls, reset
 js/vendor/matter.min.js  Matter.js 0.20.0 (MIT), local copy — never load it from a CDN
-js/accordion.js       "Show more" / "Hide" on subject cards (aria-expanded, aria-controls)
-js/flip.js            hobby flip cards (aria-expanded, focus moves to the visible side)
+js/accordion.js       "Show more" / "Hide" on subject and hobby cards (aria-expanded, aria-controls)
 js/modal.js           project "More details" windows (<dialog>, Esc, X, background click)
 images/               own images only (kbtu.webp, school.webp, unity.webp), WebP, at most 200 KB each
+favicon.svg           browser tab icon ("MS")
+.htaccess             server settings: http → https redirect (301), security headers
 README.md             project description for people
 AGENTS.md             this file
 ```
 
-Script order at the end of `index.html` (all with `defer`) must stay:
-`translations.js` → `i18n.js` → `nav.js` → `form.js` → `quiz.js` → `accordion.js` → `flip.js` → `modal.js` → `vendor/matter.min.js` → `skills-physics.js` → `effects.js`.
+Script order (all with `defer`) must stay:
+- in `<head>`: a tiny inline script (adds class `js`, sets `<html lang>` from localStorage), then `translations.js` → `i18n.js`;
+- at the end of `<body>`: `nav.js` → `form.js` → `quiz.js` → `accordion.js` → `modal.js` → `vendor/matter.min.js` → `skills-physics.js` → `effects.js`.
 
 ## 3. How to run locally
 
@@ -76,6 +78,8 @@ There is no build step. The files in the repository are exactly the files on the
 ### Texts and translations
 - **All visible texts live in `js/translations.js`.** Never hard-code a text only in JS.
 - Every key must exist in **all three** languages: `en`, `ru`, `kk`. Same key names in each.
+- Words that are the same in all languages (game titles, skill names) are written only in `index.html`
+  with `lang="en"` and no `data-i18n`.
 - Key names: `section.item` style, for example `projects.p2.title`, `form.err.emailEmpty`.
 - In HTML, mark text with `data-i18n="key"` and write the English text as default content.
 - Translated attributes: `data-i18n-aria-label`, `data-i18n-alt`, `data-i18n-title`, `data-i18n-content`.
@@ -90,14 +94,19 @@ There is no build step. The files in the repository are exactly the files on the
 - Build new elements with `document.createElement` / `createElementNS`.
 - External links: `target="_blank" rel="noopener noreferrer"` plus hidden text "(opens in a new tab)".
 - No secrets (passwords, API keys, tokens) in the repository.
-- The form must not send data to any server. Only `mailto:`.
+- The form must not send data to any server. Only `mailto:`. Message limit: 300 characters
+  (a longer `mailto:` link can be cut by some email apps).
+- `.htaccess` must keep the HTTPS redirect, `X-Content-Type-Options: nosniff` and
+  `Referrer-Policy: strict-origin-when-cross-origin`. Do not add a Content-Security-Policy:
+  InfinityFree injects its own security-check script and a strict CSP could break the site.
 
 ### Privacy (NFR-04)
 - Do not publish: phone, home address, date of birth, grades, GPA, ID numbers,
   certificate scans, names or photos of teammates.
-- Certificates: titles only.
+- Certificates and online courses: titles only, no scans, no links. No exam scores or grades in the timeline.
 - `localStorage` stores only the language (`lang` = `kk` | `ru` | `en`).
   Always wrap `localStorage` in `try/catch`.
+- Fonts come from Google Fonts; the privacy statement says this. If you self-host the fonts, update the statement.
 
 ### Accessibility (NFR-03)
 - Semantic tags: `header`, `nav`, `main`, `section`, `article`, `footer`. Only **one `h1`**.
@@ -109,18 +118,21 @@ There is no build step. The files in the repository are exactly the files on the
 - Text contrast at least **4.5:1**. Use the colors from `:root` in `style.css`; check new colors.
 - Decorative icons: `aria-hidden="true" focusable="false"`. Meaningful images: `role="img"` + `aria-label`.
 - Hamburger uses `aria-expanded` and `aria-controls`; language buttons use `aria-pressed`.
-- `<html lang>` must match the current language (`i18n.js` does this).
+- `<html lang>` must match the current language (`i18n.js` does this; the inline script in `<head>` sets it early).
+- Text in another language inside the page gets its own `lang` (for example `lang="en"` on English titles).
+- An accessible name must start with the visible text (for example `aria-label="ҚАЗ – Қазақ тілі"`).
 - Form fields: `<label for>`, error text connected with `aria-describedby`, `aria-invalid` on errors.
 - Respect `prefers-reduced-motion`: no grid glow, no fade-in, no blinking cursor; skill blocks are placed already lying (no falling) but can still be dragged.
 - Touch targets at least 44 × 44 px.
-- Toggle buttons (accordion, flip cards) are real `<button>`s with `aria-expanded` and `aria-controls`.
+- Toggle buttons (subject and hobby cards) are real `<button>`s with `aria-expanded` and `aria-controls`.
   If the label changes ("Show more" → "Hide"), change the `data-i18n` key of the label, not only the text.
 - Hidden content must not be focusable: use the `hidden` attribute or `visibility: hidden`.
 - Modal windows: `<dialog>` + `showModal()`, `aria-labelledby`, a close button with a translated `aria-label`,
   Esc closes, background click closes, focus returns to the button that opened the window.
-- Flip cards with reduced motion: no 3D rotation, the sides are only swapped.
 - The physics canvas is decorative (`aria-hidden="true"`, not focusable). The same skills must stay in the text list `#skills-list`; the block labels are read from that list.
 - The grid glow works only with a mouse (`hover: hover` and `pointer: fine`), never on touch screens.
+- Without JavaScript all texts stay readable: opened card texts are shown, and controls that need JS
+  (language switcher, playground, "Show more" buttons) are hidden.
 
 ### CSS
 - Mobile first: base styles for small screens, `@media (min-width: ...)` for bigger ones.
@@ -132,11 +144,18 @@ There is no build step. The files in the repository are exactly the files on the
 
 ### Performance (NFR-06)
 - Images at most 200 KB, prefer WebP or SVG. Every `<img>` has `width`, `height`, `loading="lazy"` and translated `alt` (`data-i18n-alt`).
-- Only the author's own photos. No covers, posters, logos or screenshots of games, books or anime.
+- Only the author's own photos. No covers, posters, logos or screenshots of games or books.
 - No new external libraries. Load fonts with `display=swap`.
 - Lighthouse Performance at least 80.
 
-## 5. Acceptance criteria (must pass before every release)
+## 5. Requirements added during development
+
+- FR-11 "Guess the country" quiz in the Hobbies section: a flag and 3 answers, 5 questions, score and "Play again"; all texts in KK/RU/EN.
+- FR-12 Subject cards and hobby cards open more details ("Show more" / "Hide"); project cards open a modal window with details. All texts in KK/RU/EN.
+- FR-13 The Education section shows my own photos of KBTU and my school with translated alt text.
+- FR-14 The site has a "skills playground": skill blocks fall with physics and the visitor can drag and throw them; the same skills are also shown as a text list.
+
+## 6. Acceptance criteria (must pass before every release)
 
 | ID | User story | Test | Expected result |
 |---|---|---|---|
@@ -152,6 +171,10 @@ There is no build step. The files in the repository are exactly the files on the
 | AC-10 | US-07 Privacy info | Open "Contact" | Short privacy statement is shown in the current language |
 | AC-11 | US-08 Play quiz | Start the quiz, choose an answer | The site shows if the answer is correct (and the right answer if not); after 5 questions the score is shown with "Play again" |
 | AC-12 | US-08 Play quiz | Play the whole quiz with keyboard only (Tab, Enter) | All buttons work; after an answer focus moves to "Next question"; the result is reached |
+| AC-13 | US-09 More details | On a subject, hobby or project card, click "Show more" / "More details" or press Enter | The details open |
+| AC-14 | US-09 More details | A project window is open; press Esc or click X | The window closes and focus returns to the button |
+| AC-15 | US-10 Skills playground | The playground is on screen; drag a block | It moves, falls back with gravity and never leaves the box |
+| AC-16 | US-10 Skills playground | Reach the playground with a screen reader or the keyboard | The same skills can be read as a text list |
 
 User stories:
 - US-01 As a visitor, I want to change the language, so that I can read the site in KK/RU/EN.
@@ -162,8 +185,10 @@ User stories:
 - US-06 As a keyboard or screen-reader user, I want to navigate the site.
 - US-07 As a visitor, I want to know how my data is used.
 - US-08 As a visitor, I want to play a short "Guess the country" quiz, so that I can see one of Madina's hobbies in an interactive way.
+- US-09 As a visitor, I want to open more details about subjects, hobbies and projects, so that the page stays short but I can learn more.
+- US-10 As a visitor, I want to play with my skill blocks, so that I can see the owner's skills in an interactive way.
 
-## 6. Manual test checklist
+## 7. Manual test checklist
 
 1. Open the site at 360, 768, 1280 and 1920 px in Chrome, Firefox and Edge (and a phone if possible).
 2. Switch to each language; look for any English text left in KK/RU (missing key).
@@ -172,9 +197,10 @@ User stories:
 5. Run Lighthouse (Performance ≥ 80, Accessibility ≥ 90).
 6. Turn on "reduce motion" in the OS settings; animations must stop and the skill blocks must not fall.
 7. Skills playground: blocks stay inside the box after hard throws; Reset drops them again; works with a finger on a phone.
-8. Check all AC-01 … AC-12 from the table above.
+8. Turn JavaScript off: all texts are readable; the language switcher and the playground are hidden.
+9. Check all AC-01 … AC-16 from the table above.
 
-## 7. How to add a new text or section
+## 8. How to add a new text or section
 
 1. Add the HTML in `index.html` with `data-i18n` keys and English default text.
 2. Add the keys to `en`, `ru` and `kk` in `js/translations.js`.

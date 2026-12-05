@@ -1,0 +1,22 @@
+# .htaccess — server settings for InfinityFree (Apache)
+# NFR-05: the website works only over HTTPS.
+
+# 1. Redirect every http:// request to https:// (301 = permanent).
+#    The second condition is for hosts behind a proxy that tells the protocol
+#    in the X-Forwarded-Proto header; it also prevents a redirect loop.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# 2. Security headers
+#    nosniff: the browser must not guess file types (a text file is never run as a script).
+#    Referrer-Policy: other sites see only our domain, not the full page address.
+#    No Content-Security-Policy on purpose: InfinityFree adds its own security-check
+#    script, and a strict CSP could block it and break the website.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

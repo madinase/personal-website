@@ -15,8 +15,25 @@
 
   <link rel="stylesheet" href="css/style.css">
 
-  <!-- Tells CSS that JavaScript works (used for the mobile menu and animations) -->
-  <script>document.documentElement.classList.add("js");</script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Runs before the page is shown:
+       1) tells CSS that JavaScript works (mobile menu, animations);
+       2) sets <html lang> from the saved language, so screen readers use the right language at once. -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      try {
+        var saved = localStorage.getItem("lang");
+        if (saved === "kk" || saved === "ru" || saved === "en") root.lang = saved;
+      } catch (e) { /* localStorage blocked: keep English */ }
+    })();
+  </script>
+
+  <!-- Texts and language logic load first (defer = run after the HTML is read) -->
+  <script src="js/translations.js" defer></script>
+  <script src="js/i18n.js" defer></script>
 
   <!--
     Icons: Lucide (ISC License, https://lucide.dev) and
@@ -33,7 +50,7 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="#home" aria-label="Madina Sakpanova — go to the top" data-i18n-aria-label="logo.label">
+      <a class="logo" href="#home" aria-label="MS Madina Sakpanova — go to the top" data-i18n-aria-label="logo.label">
         <span class="logo-mark" aria-hidden="true">MS</span>
         <span class="logo-text">Madina Sakpanova</span>
       </a>
@@ -56,9 +73,9 @@
       </nav>
 
       <div class="lang-switcher" role="group" aria-label="Choose language" data-i18n-aria-label="lang.label">
-        <button type="button" data-lang="kk" lang="kk" aria-label="Қазақ тілі" aria-pressed="false">ҚАЗ</button>
-        <button type="button" data-lang="ru" lang="ru" aria-label="Русский язык" aria-pressed="false">РУС</button>
-        <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">ENG</button>
+        <button type="button" data-lang="kk" lang="kk" aria-label="ҚАЗ – Қазақ тілі" aria-pressed="false">ҚАЗ</button>
+        <button type="button" data-lang="ru" lang="ru" aria-label="РУС – Русский язык" aria-pressed="false">РУС</button>
+        <button type="button" data-lang="en" lang="en" aria-label="ENG – English" aria-pressed="true">ENG</button>
       </div>
     </div>
   </header>
@@ -77,7 +94,7 @@
           </div>
           <h1 id="home-title" data-i18n="home.title">Hi, I am Madina Sakpanova</h1>
           <p class="lead" data-i18n="home.intro">I am a 3rd-year Information Systems student at KBTU.</p>
-          <p class="lead" data-i18n="home.goal">I want to become a game developer or work in the 3D field.</p>
+          <p class="lead" data-i18n="home.goal">I want to become a game developer and work in the 3D field.</p>
           <div class="hero-buttons">
             <a class="btn btn--primary" href="#projects"><span data-i18n="home.btnProjects">See my projects</span></a>
             <a class="btn btn--outline" href="#contact"><span data-i18n="home.btnContact">Contact me</span></a>
@@ -95,8 +112,8 @@
             <dd><span class="arrow" aria-hidden="true">→</span> <span data-i18n="hero.code.study">Information Systems, KBTU, 3rd year</span></dd>
             <dt><span class="prompt" aria-hidden="true">$</span> goal</dt>
             <dd><span class="arrow" aria-hidden="true">→</span> <span data-i18n="hero.code.goal">game development / 3D</span></dd>
-            <dt class="terminal-last"><span class="prompt" aria-hidden="true">$</span> <span class="cursor" aria-hidden="true"></span></dt>
           </dl>
+          <p class="terminal-last" aria-hidden="true"><span class="prompt">$</span> <span class="cursor"></span></p>
         </div>
       </div>
     </section>
@@ -126,54 +143,283 @@
             </article>
           </div>
 
-          <h3 class="sub-title" data-i18n="subjects.title">Subjects</h3>
-          <div class="grid grid--2">
-            <article class="card card--small">
-              <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"/> <rect x="2" y="16" width="6" height="6" rx="1"/> <rect x="9" y="2" width="6" height="6" rx="1"/> <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/> <path d="M12 12V8"/></svg></div>
-              <h4 id="subj-networks-title" data-i18n="subjects.networks.name">Computer Networks</h4>
-              <p data-i18n="subjects.networks.text">My favorite lectures. I learned how the internet and networks work.</p>
+          <h3 class="sub-title" data-i18n="education.timelineTitle">My education path</h3>
+          <ol class="timeline">
+            <li class="timeline-item">
+              <time class="timeline-year" datetime="2013">2013</time>
+              <span class="timeline-text" data-i18n="education.timeline.1">Started School No.15 named after K. Azerbayev</span>
+            </li>
+            <li class="timeline-item">
+              <time class="timeline-year" datetime="2022">2022</time>
+              <span class="timeline-text" data-i18n="education.timeline.2">10th grade, natural sciences and mathematics track</span>
+            </li>
+            <li class="timeline-item">
+              <time class="timeline-year" datetime="2024">2024</time>
+              <span class="timeline-text" data-i18n="education.timeline.3">Graduated from school</span>
+            </li>
+            <li class="timeline-item">
+              <time class="timeline-year" datetime="2024">2024</time>
+              <span class="timeline-text" data-i18n="education.timeline.4">Entered KBTU, Information Systems, School of Information Technology and Engineering</span>
+            </li>
+            <li class="timeline-item">
+              <time class="timeline-year" datetime="2026">2026</time>
+              <span class="timeline-text" data-i18n="education.timeline.5">3rd year</span>
+            </li>
+          </ol>
+
+          <h3 class="sub-title" data-i18n="subjects.completed">Completed courses</h3>
+          <div class="grid grid--2 subject-grid">
+            <article class="card subject">
+              <div class="subject-head">
+                <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 18 6-6-6-6"/> <path d="m8 6-6 6 6 6"/></svg></div>
+                <h4 id="subj-pp1-title" data-i18n="subjects.pp1.name">Programming Principles I (C++)</h4>
+              </div>
               <button class="toggle-btn" type="button" data-accordion
-                      aria-expanded="false" aria-controls="subj-networks-more" aria-describedby="subj-networks-title">
+                      aria-expanded="false" aria-controls="subj-pp1-more" aria-describedby="subj-pp1-title">
                 <span data-i18n="toggle.more">Show more</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
               </button>
-              <div class="more-text" id="subj-networks-more" hidden>
-                <p data-i18n="subjects.networks.more">We studied how computer networks work: IP addresses, the TCP/IP model and its layers. This was my favorite course.</p>
+              <div class="more-text" id="subj-pp1-more" hidden>
+                <p data-i18n="subjects.pp1.desc">An introductory programming course in C++ focused on procedural programming and the basics of software design.</p>
+                <h5 class="more-label" data-i18n="more.learned">What I learned</h5>
+                <ul class="more-list">
+                  <li data-i18n="subjects.pp1.l1">Writing structured programs with variables, conditions, loops and expressions</li>
+                  <li data-i18n="subjects.pp1.l2">Breaking code into functions to keep it modular</li>
+                  <li data-i18n="subjects.pp1.l3">Working with 1D and 2D arrays, structures, pointers and reference parameters</li>
+                  <li data-i18n="subjects.pp1.l4">Reading and writing text files</li>
+                </ul>
+                <h5 class="more-label" data-i18n="more.takeaway">Key takeaway</h5>
+                <p data-i18n="subjects.pp1.take">A solid base in how programs work with memory and data, built in a low-level language from the start.</p>
               </div>
             </article>
-            <article class="card card--small">
-              <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M3 9h18"/> <path d="M3 15h18"/> <path d="M9 3v18"/> <path d="M15 3v18"/></svg></div>
-              <h4 id="subj-algebra-title" data-i18n="subjects.algebra.name">Linear Algebra</h4>
-              <p data-i18n="subjects.algebra.text">I really enjoyed solving matrix problems.</p>
+            <article class="card subject">
+              <div class="subject-head">
+                <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/> <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg></div>
+                <h4 id="subj-pp2-title" data-i18n="subjects.pp2.name">Programming Principles II (Python)</h4>
+              </div>
               <button class="toggle-btn" type="button" data-accordion
-                      aria-expanded="false" aria-controls="subj-algebra-more" aria-describedby="subj-algebra-title">
+                      aria-expanded="false" aria-controls="subj-pp2-more" aria-describedby="subj-pp2-title">
                 <span data-i18n="toggle.more">Show more</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
               </button>
-              <div class="more-text" id="subj-algebra-more" hidden>
-                <p data-i18n="subjects.algebra.more">We studied matrices and how to solve problems with them. I really love this subject.</p>
+              <div class="more-text" id="subj-pp2-more" hidden>
+                <p data-i18n="subjects.pp2.desc">A practical Python course covering everything from basic syntax to OOP, Git, game development with Pygame and database work, with project defenses (TSIS).</p>
+                <h5 class="more-label" data-i18n="more.learned">What I learned</h5>
+                <ul class="more-list">
+                  <li data-i18n="subjects.pp2.l1">Python fundamentals and data structures (lists, tuples, sets, dictionaries), plus OOP with classes and inheritance</li>
+                  <li data-i18n="subjects.pp2.l2">Advanced features: generators, iterators, lambda functions, modules, JSON and regular expressions</li>
+                  <li data-i18n="subjects.pp2.l3">Building 2D games and graphics apps in Pygame (Snake, Paint): sprites, fonts, input handling, timers, sound</li>
+                  <li data-i18n="subjects.pp2.l4">Connecting Python to a database and doing CRUD operations with SQL</li>
+                  <li data-i18n="subjects.pp2.l5">Version control with Git and GitHub</li>
+                </ul>
+                <h5 class="more-label" data-i18n="more.takeaway">Key takeaway</h5>
+                <p data-i18n="subjects.pp2.take">Built and defended working projects from start to finish, including interactive Pygame games. This was my first hands-on step toward game development.</p>
               </div>
             </article>
-            <article class="card card--small">
-              <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/> <path d="M3 5V19A9 3 0 0 0 21 19V5"/> <path d="M3 12A9 3 0 0 0 21 12"/></svg></div>
-              <h4 id="subj-data-title" data-i18n="subjects.data.name">Data Storage and Analysis</h4>
-              <p data-i18n="subjects.data.text">I learned how data is stored and analyzed in databases.</p>
+            <article class="card subject">
+              <div class="subject-head">
+                <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2"/> <path d="M7 11v4a2 2 0 0 0 2 2h4"/> <rect width="8" height="8" x="13" y="13" rx="2"/></svg></div>
+                <h4 id="subj-algo-title" data-i18n="subjects.algo.name">Algorithms and Data Structures</h4>
+              </div>
               <button class="toggle-btn" type="button" data-accordion
-                      aria-expanded="false" aria-controls="subj-data-more" aria-describedby="subj-data-title">
+                      aria-expanded="false" aria-controls="subj-algo-more" aria-describedby="subj-algo-title">
                 <span data-i18n="toggle.more">Show more</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
               </button>
-              <div class="more-text" id="subj-data-more" hidden>
-                <p data-i18n="subjects.data.more">We studied how data is stored and analyzed, for example correlation between values.</p>
+              <div class="more-text" id="subj-algo-more" hidden>
+                <p data-i18n="subjects.algo.desc">A course on choosing and using the right data structures and algorithms to solve problems efficiently, and how data is stored in memory.</p>
+                <h5 class="more-label" data-i18n="more.learned">What I learned</h5>
+                <ul class="more-list">
+                  <li data-i18n="subjects.algo.l1">Implementing arrays, stacks, queues, linked lists, trees, graphs, hash tables and heaps</li>
+                  <li data-i18n="subjects.algo.l2">Sorting algorithms and hashing techniques</li>
+                  <li data-i18n="subjects.algo.l3">Analyzing algorithms by time and space complexity (Big-O)</li>
+                  <li data-i18n="subjects.algo.l4">Matching the data structure to the problem, or designing a new one when needed</li>
+                </ul>
+                <h5 class="more-label" data-i18n="more.takeaway">Key takeaway</h5>
+                <p data-i18n="subjects.algo.take">I can pick the most efficient data structure and algorithm for a problem and back the choice with complexity analysis. This skill is key for performance-critical software like games.</p>
               </div>
             </article>
-            <article class="card card--small">
-              <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v16a2 2 0 0 0 2 2h16"/> <path d="M18 17V9"/> <path d="M13 17V5"/> <path d="M8 17v-3"/></svg></div>
-              <h4 id="subj-stats-title" data-i18n="subjects.stats.name">Statistics</h4>
-              <p data-i18n="subjects.stats.text">Basic methods to analyze data.</p>
+            <article class="card subject">
+              <div class="subject-head">
+                <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="7" x="3" y="3" rx="1"/> <rect width="9" height="7" x="3" y="14" rx="1"/> <rect width="5" height="7" x="16" y="14" rx="1"/></svg></div>
+                <h4 id="subj-web-title" data-i18n="subjects.web.name">Web Development</h4>
+              </div>
+              <button class="toggle-btn" type="button" data-accordion
+                      aria-expanded="false" aria-controls="subj-web-more" aria-describedby="subj-web-title">
+                <span data-i18n="toggle.more">Show more</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="more-text" id="subj-web-more" hidden>
+                <p data-i18n="subjects.web.desc">A hands-on course on full-stack web development: Angular and TypeScript on the frontend, Django and Python on the backend, mostly team projects and labs.</p>
+                <h5 class="more-label" data-i18n="more.learned">What I learned</h5>
+                <ul class="more-list">
+                  <li data-i18n="subjects.web.l1">Frontend basics: HTML5, CSS3, JavaScript and TypeScript</li>
+                  <li data-i18n="subjects.web.l2">Single-page apps in Angular with components, services and routing</li>
+                  <li data-i18n="subjects.web.l3">Client-server architecture and the HTTP request/response cycle</li>
+                  <li data-i18n="subjects.web.l4">Django backends and secure REST APIs with Django REST Framework</li>
+                  <li data-i18n="subjects.web.l5">Connecting an Angular frontend to a Django API</li>
+                </ul>
+                <h5 class="more-label" data-i18n="more.takeaway">Key takeaway</h5>
+                <p data-i18n="subjects.web.take">I can build a full-stack web app, from the database and REST API to the frontend. In our team project I was the frontend developer.</p>
+              </div>
+            </article>
+            <article class="card subject">
+              <div class="subject-head">
+                <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/> <path d="M3 5V19A9 3 0 0 0 21 19V5"/> <path d="M3 12A9 3 0 0 0 21 12"/></svg></div>
+                <h4 id="subj-db-title" data-i18n="subjects.db.name">Databases</h4>
+              </div>
+              <button class="toggle-btn" type="button" data-accordion
+                      aria-expanded="false" aria-controls="subj-db-more" aria-describedby="subj-db-title">
+                <span data-i18n="toggle.more">Show more</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="more-text" id="subj-db-more" hidden>
+                <p data-i18n="subjects.db.desc">A course on designing and building relational databases with SQL and PostgreSQL, and connecting them to backend applications.</p>
+                <h5 class="more-label" data-i18n="more.learned">What I learned</h5>
+                <ul class="more-list">
+                  <li data-i18n="subjects.db.l1">Designing normalized database structures</li>
+                  <li data-i18n="subjects.db.l2">Creating and managing SQL databases in PostgreSQL</li>
+                  <li data-i18n="subjects.db.l3">Writing stored procedures and triggers</li>
+                  <li data-i18n="subjects.db.l4">Using SQL transactions to keep data consistent</li>
+                  <li data-i18n="subjects.db.l5">Connecting a database to a backend web application</li>
+                </ul>
+                <h5 class="more-label" data-i18n="more.takeaway">Key takeaway</h5>
+                <p data-i18n="subjects.db.take">I can design a clean, reliable PostgreSQL database from scratch and connect it to a real application.</p>
+              </div>
+            </article>
+            <article class="card subject">
+              <div class="subject-head">
+                <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"/> <rect x="2" y="16" width="6" height="6" rx="1"/> <rect x="9" y="2" width="6" height="6" rx="1"/> <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/> <path d="M12 12V8"/></svg></div>
+                <h4 id="subj-net-title" data-i18n="subjects.net.name">IT Infrastructure and Computer Networks</h4>
+              </div>
+              <button class="toggle-btn" type="button" data-accordion
+                      aria-expanded="false" aria-controls="subj-net-more" aria-describedby="subj-net-title">
+                <span data-i18n="toggle.more">Show more</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="more-text" id="subj-net-more" hidden>
+                <p data-i18n="subjects.net.desc">A hands-on networking course following the Cisco CCNA curriculum, from basic LANs to routing, security and automation.</p>
+                <h5 class="more-label" data-i18n="more.learned">What I learned</h5>
+                <ul class="more-list">
+                  <li data-i18n="subjects.net.l1">OSI and TCP/IP models and how data moves across networks</li>
+                  <li data-i18n="subjects.net.l2">IPv4 and IPv6 addressing and subnetting</li>
+                  <li data-i18n="subjects.net.l3">Configuring routers and switches from the CLI: VLANs, inter-VLAN routing, static routing and OSPF</li>
+                  <li data-i18n="subjects.net.l4">DHCP, NAT, wireless networks and their security</li>
+                  <li data-i18n="subjects.net.l5">Network security: ACLs, firewall basics and VPNs; troubleshooting with diagnostic tools</li>
+                </ul>
+                <h5 class="more-label" data-i18n="more.takeaway">Key takeaway</h5>
+                <p data-i18n="subjects.net.take">I can design, configure and troubleshoot a working network from scratch. It gives me a real understanding of the infrastructure that every app and online game runs on.</p>
+              </div>
+            </article>
+            <article class="card subject">
+              <div class="subject-head">
+                <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M3 9h18"/> <path d="M3 15h18"/> <path d="M9 3v18"/> <path d="M15 3v18"/></svg></div>
+                <h4 id="subj-linalg-title" data-i18n="subjects.linalg.name">Linear Algebra for Engineers</h4>
+              </div>
+              <button class="toggle-btn" type="button" data-accordion
+                      aria-expanded="false" aria-controls="subj-linalg-more" aria-describedby="subj-linalg-title">
+                <span data-i18n="toggle.more">Show more</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="more-text" id="subj-linalg-more" hidden>
+                <p data-i18n="subjects.linalg.desc">A mathematics course on vectors, matrices and linear transformations, covering both computation and proofs.</p>
+                <h5 class="more-label" data-i18n="more.learned">What I learned</h5>
+                <ul class="more-list">
+                  <li data-i18n="subjects.linalg.l1">Solving systems of linear equations with Gaussian elimination and inverse matrices</li>
+                  <li data-i18n="subjects.linalg.l2">Matrix operations: inverses, transposes and determinants</li>
+                  <li data-i18n="subjects.linalg.l3">Vector spaces, basis, dimension, rank; linear transformations</li>
+                  <li data-i18n="subjects.linalg.l4">Eigenvalues and eigenvectors, diagonalization</li>
+                  <li data-i18n="subjects.linalg.l5">Orthogonality and the Gram-Schmidt process</li>
+                </ul>
+                <h5 class="more-label" data-i18n="more.takeaway">Key takeaway</h5>
+                <p data-i18n="subjects.linalg.take">I understand the math behind 3D graphics and game engines: vectors, matrices and transformations are how objects are moved, rotated and rendered in 3D space.</p>
+              </div>
+            </article>
+            <article class="card subject">
+              <div class="subject-head">
+                <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v16a2 2 0 0 0 2 2h16"/> <path d="M18 17V9"/> <path d="M13 17V5"/> <path d="M8 17v-3"/></svg></div>
+                <h4 id="subj-stats-title" data-i18n="subjects.stats.name">Statistics</h4>
+              </div>
               <button class="toggle-btn" type="button" data-accordion
                       aria-expanded="false" aria-controls="subj-stats-more" aria-describedby="subj-stats-title">
                 <span data-i18n="toggle.more">Show more</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <div class="more-text" id="subj-stats-more" hidden>
-                <p data-i18n="subjects.stats.more">We studied statistical tests, such as the t-test and z-test.</p>
+                <p data-i18n="subjects.stats.desc">A course on probability theory and statistical methods, with applications in data science and machine learning.</p>
+                <h5 class="more-label" data-i18n="more.learned">What I learned</h5>
+                <ul class="more-list">
+                  <li data-i18n="subjects.stats.l1">Probability basics, random variables and key distributions</li>
+                  <li data-i18n="subjects.stats.l2">Expectation, variance, the law of large numbers and the central limit theorem</li>
+                  <li data-i18n="subjects.stats.l3">Confidence intervals, the bootstrap method and maximum likelihood estimation</li>
+                  <li data-i18n="subjects.stats.l4">Hypothesis testing and p-values</li>
+                  <li data-i18n="subjects.stats.l5">Linear regression and Bayesian inference</li>
+                </ul>
+                <h5 class="more-label" data-i18n="more.takeaway">Key takeaway</h5>
+                <p data-i18n="subjects.stats.take">I can estimate values, test hypotheses and build regression models, the same methods that data science and machine learning are built on.</p>
+              </div>
+            </article>
+            <article class="card subject">
+              <div class="subject-head">
+                <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 16h.01"/> <path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/> <path d="M21.946 12.013H2.054"/> <path d="M6 16h.01"/></svg></div>
+                <h4 id="subj-data-title" data-i18n="subjects.data.name">Data Storage and Analysis</h4>
+              </div>
+              <button class="toggle-btn" type="button" data-accordion
+                      aria-expanded="false" aria-controls="subj-data-more" aria-describedby="subj-data-title">
+                <span data-i18n="toggle.more">Show more</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="more-text" id="subj-data-more" hidden>
+                <p data-i18n="subjects.data.desc">A course on how data is stored, processed and analyzed: relational and NoSQL databases, data warehousing, ETL, and analysis with Python and SQL.</p>
+                <h5 class="more-label" data-i18n="more.learned">What I learned</h5>
+                <ul class="more-list">
+                  <li data-i18n="subjects.data.l1">Choosing the right storage for each type of data</li>
+                  <li data-i18n="subjects.data.l2">Designing and querying SQL and NoSQL databases</li>
+                  <li data-i18n="subjects.data.l3">Data warehousing and ETL processes</li>
+                  <li data-i18n="subjects.data.l4">Cleaning and analyzing data with Python and Pandas, exploratory data analysis</li>
+                  <li data-i18n="subjects.data.l5">Making charts to present results</li>
+                </ul>
+                <h5 class="more-label" data-i18n="more.takeaway">Key takeaway</h5>
+                <p data-i18n="subjects.data.take">I can take raw data through the whole process, from storing and cleaning it to analyzing it and presenting clear results.</p>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="sub-title" data-i18n="subjects.current">Currently studying (Fall 2026)</h3>
+          <div class="grid grid--2 subject-grid">
+            <article class="card subject">
+              <div class="subject-head">
+                <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="15" r="4"/> <circle cx="18" cy="15" r="4"/> <path d="M14 15a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/> <path d="M2.5 13 5 7c.7-1.3 1.4-2 3-2"/> <path d="M21.5 13 19 7c-.7-1.3-1.5-2-3-2"/></svg></div>
+                <h4 id="subj-arvr-title" data-i18n="subjects.arvr.name">Augmented and Virtual Reality</h4>
+              </div>
+              <button class="toggle-btn" type="button" data-accordion
+                      aria-expanded="false" aria-controls="subj-arvr-more" aria-describedby="subj-arvr-title">
+                <span data-i18n="toggle.more">Show more</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="more-text" id="subj-arvr-more" hidden>
+                <p data-i18n="subjects.arvr.desc">A project-based course that follows the full cycle of making an AR/VR product, as in the industry: research, ideas, documentation, development and art.</p>
+                <h5 class="more-label" data-i18n="more.learning">What I am learning</h5>
+                <ul class="more-list">
+                  <li data-i18n="subjects.arvr.l1">How the AR/VR market works and the roles in a production team</li>
+                  <li data-i18n="subjects.arvr.l2">Coming up with product ideas based on client tasks and writing project documentation</li>
+                  <li data-i18n="subjects.arvr.l3">Building interactive VR/AR applications in Unity</li>
+                  <li data-i18n="subjects.arvr.l4">Making art and visual assets for immersive experiences</li>
+                </ul>
+                <h5 class="more-label" data-i18n="more.takeaway">Key takeaway</h5>
+                <p data-i18n="subjects.arvr.take">I am going through the full production pipeline of an immersive project, from concept to an AR/VR app built in Unity. This is direct hands-on experience for my goal of working in game development and 3D.</p>
+              </div>
+            </article>
+            <article class="card subject">
+              <div class="subject-head">
+                <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></div>
+                <h4 id="subj-cyber-title" data-i18n="subjects.cyber.name">Cyber Security Fundamentals</h4>
+              </div>
+              <button class="toggle-btn" type="button" data-accordion
+                      aria-expanded="false" aria-controls="subj-cyber-more" aria-describedby="subj-cyber-title">
+                <span data-i18n="toggle.more">Show more</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="more-text" id="subj-cyber-more" hidden>
+                <p data-i18n="subjects.cyber.desc">An introduction to information security from both sides: how attackers target systems and how defenders protect them.</p>
+                <h5 class="more-label" data-i18n="more.learning">What I am learning</h5>
+                <ul class="more-list">
+                  <li data-i18n="subjects.cyber.l1">Core principles: confidentiality, integrity, availability</li>
+                  <li data-i18n="subjects.cyber.l2">Common attacks and defenses for web apps, networks and operating systems</li>
+                  <li data-i18n="subjects.cyber.l3">Finding and assessing vulnerabilities</li>
+                  <li data-i18n="subjects.cyber.l4">Defense tools: firewalls, encryption, backups; writing a security plan</li>
+                </ul>
+                <h5 class="more-label" data-i18n="more.takeaway">Key takeaway</h5>
+                <p data-i18n="subjects.cyber.take">I can think like an attacker to find weak points, and then plan how to protect a system. I backed up the theory with hands-on labs.</p>
               </div>
             </article>
           </div>
@@ -191,110 +437,72 @@
 
         <div class="section-body">
           <h3 class="sub-title sub-title--first" data-i18n="hobbies.subtitle">Hobbies</h3>
-          <ul class="flip-list">
-            <li class="flip flip--wide" data-flip>
-              <div class="flip-inner">
-                <div class="flip-face flip-front">
-                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="6" x2="10" y1="11" y2="11"/> <line x1="8" x2="8" y1="9" y2="13"/> <line x1="15" x2="15.01" y1="12" y2="12"/> <line x1="18" x2="18.01" y1="10" y2="10"/> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>
-                  <span class="flip-name" data-i18n="hobbies.games">Video games</span>
-                  <button class="toggle-btn" type="button" data-flip-open aria-expanded="false" aria-controls="flip-games-back">
-                    <span data-i18n="toggle.more">Show more</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/> <path d="M21 3v5h-5"/></svg>
-                  </button>
-                </div>
-                <div class="flip-face flip-back" id="flip-games-back">
-                  <p class="flip-title" data-i18n="hobbies.games.backTitle">My favorite games</p>
-                  <ul class="flip-items flip-items--columns">
-                    <li data-i18n="hobbies.games.1">Red Dead Redemption 2</li>
-                    <li data-i18n="hobbies.games.2">Cyberpunk 2077</li>
-                    <li data-i18n="hobbies.games.3">Uncharted 4: A Thief's End</li>
-                    <li data-i18n="hobbies.games.4">The Last of Us</li>
-                    <li data-i18n="hobbies.games.5">Detroit: Become Human</li>
-                    <li data-i18n="hobbies.games.6">Clair Obscur: Expedition 33</li>
-                    <li data-i18n="hobbies.games.7">God of War</li>
-                    <li data-i18n="hobbies.games.8">Kingdom Come: Deliverance II</li>
-                    <li data-i18n="hobbies.games.9">The Witcher</li>
-                    <li data-i18n="hobbies.games.10">Marvel's Spider-Man</li>
-                  </ul>
-                  <button class="toggle-btn" type="button" data-flip-close>
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/> <path d="M19 12H5"/></svg><span data-i18n="toggle.back">Back</span>
-                  </button>
-                </div>
+          <ul class="expand-list">
+            <li class="card expand-card">
+              <div class="expand-head">
+                <span class="expand-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="6" x2="10" y1="11" y2="11"/> <line x1="8" x2="8" y1="9" y2="13"/> <line x1="15" x2="15.01" y1="12" y2="12"/> <line x1="18" x2="18.01" y1="10" y2="10"/> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg></span>
+                <h4 class="expand-title" id="hob-games-title" data-i18n="hobbies.games">Video games</h4>
+                <button class="toggle-btn" type="button" data-accordion
+                        aria-expanded="false" aria-controls="hob-games-more" aria-describedby="hob-games-title">
+                  <span data-i18n="toggle.more">Show more</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+              </div>
+              <div class="more-text" id="hob-games-more" hidden>
+                <h5 class="more-label" data-i18n="hobbies.games.backTitle">My favorite games</h5>
+                <ul class="more-list more-list--columns" lang="en">
+                  <li>Red Dead Redemption 2</li>
+                  <li>Cyberpunk 2077</li>
+                  <li>Uncharted 4: A Thief's End</li>
+                  <li>The Last of Us</li>
+                  <li>Detroit: Become Human</li>
+                  <li>Clair Obscur: Expedition 33</li>
+                  <li>God of War</li>
+                  <li>Kingdom Come: Deliverance II</li>
+                  <li>The Witcher</li>
+                  <li>Marvel's Spider-Man</li>
+                </ul>
               </div>
             </li>
-            <li class="flip" data-flip>
-              <div class="flip-inner">
-                <div class="flip-face flip-front">
-                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"/> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg>
-                  <span class="flip-name" data-i18n="hobbies.books">Reading books</span>
-                  <button class="toggle-btn" type="button" data-flip-open aria-expanded="false" aria-controls="flip-books-back">
-                    <span data-i18n="toggle.more">Show more</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/> <path d="M21 3v5h-5"/></svg>
-                  </button>
-                </div>
-                <div class="flip-face flip-back" id="flip-books-back">
-                  <p class="flip-title" data-i18n="hobbies.books.backTitle">My favorite books</p>
-                  <ul class="flip-items">
-                    <li data-i18n="hobbies.books.1">Jules Verne – Twenty Thousand Leagues Under the Seas</li>
-                    <li data-i18n="hobbies.books.2">Jack London – Martin Eden</li>
-                    <li data-i18n="hobbies.books.3">Stephen King – Night Shift</li>
-                    <li data-i18n="hobbies.books.4">Fyodor Dostoevsky – Crime and Punishment</li>
-                    <li data-i18n="hobbies.books.5">Valentin Rasputin – French Lessons</li>
-                  </ul>
-                  <button class="toggle-btn" type="button" data-flip-close>
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/> <path d="M19 12H5"/></svg><span data-i18n="toggle.back">Back</span>
-                  </button>
-                </div>
+            <li class="card expand-card">
+              <div class="expand-head">
+                <span class="expand-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"/> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg></span>
+                <h4 class="expand-title" id="hob-books-title" data-i18n="hobbies.books">Reading books</h4>
+                <button class="toggle-btn" type="button" data-accordion
+                        aria-expanded="false" aria-controls="hob-books-more" aria-describedby="hob-books-title">
+                  <span data-i18n="toggle.more">Show more</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+              </div>
+              <div class="more-text" id="hob-books-more" hidden>
+                <h5 class="more-label" data-i18n="hobbies.books.backTitle">My favorite books</h5>
+                <ul class="more-list">
+                  <li data-i18n="hobbies.books.1">Jules Verne – Twenty Thousand Leagues Under the Seas</li>
+                  <li data-i18n="hobbies.books.2">Jack London – Martin Eden</li>
+                  <li data-i18n="hobbies.books.3">Stephen King – Night Shift</li>
+                  <li data-i18n="hobbies.books.4">Fyodor Dostoevsky – Crime and Punishment</li>
+                  <li data-i18n="hobbies.books.5">Valentin Rasputin – French Lessons</li>
+                </ul>
               </div>
             </li>
-            <li class="flip" data-flip>
-              <div class="flip-inner">
-                <div class="flip-face flip-front">
-                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/> <path d="M20 2v4"/> <path d="M22 4h-4"/> <circle cx="4" cy="20" r="2"/></svg>
-                  <span class="flip-name" data-i18n="hobbies.anime">Anime</span>
-                  <button class="toggle-btn" type="button" data-flip-open aria-expanded="false" aria-controls="flip-anime-back">
-                    <span data-i18n="toggle.more">Show more</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/> <path d="M21 3v5h-5"/></svg>
-                  </button>
-                </div>
-                <div class="flip-face flip-back" id="flip-anime-back">
-                  <p class="flip-title" data-i18n="hobbies.anime.backTitle">My favorite anime</p>
-                  <ul class="flip-items">
-                    <li data-i18n="hobbies.anime.1">Naruto</li>
-                    <li data-i18n="hobbies.anime.2">Attack on Titan</li>
-                    <li data-i18n="hobbies.anime.3">Dr. Stone</li>
-                    <li data-i18n="hobbies.anime.4">Howl's Moving Castle</li>
-                    <li data-i18n="hobbies.anime.5">Spirited Away</li>
-                    <li data-i18n="hobbies.anime.6">Kiki's Delivery Service</li>
-                    <li data-i18n="hobbies.anime.7">Demon Slayer</li>
-                  </ul>
-                  <button class="toggle-btn" type="button" data-flip-close>
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/> <path d="M19 12H5"/></svg><span data-i18n="toggle.back">Back</span>
-                  </button>
-                </div>
+            <li class="card expand-card">
+              <div class="expand-head">
+                <span class="expand-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 17a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2Z"/> <path d="M6 15v-2"/> <path d="M12 15V9"/> <circle cx="12" cy="6" r="3"/></svg></span>
+                <h4 class="expand-title" id="hob-making-title" data-i18n="hobbies.making">Making my own small games</h4>
+                <button class="toggle-btn" type="button" data-accordion
+                        aria-expanded="false" aria-controls="hob-making-more" aria-describedby="hob-making-title">
+                  <span data-i18n="toggle.more">Show more</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
               </div>
-            </li>
-            <li class="flip flip--wide" data-flip>
-              <div class="flip-inner">
-                <div class="flip-face flip-front">
-                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 17a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2Z"/> <path d="M6 15v-2"/> <path d="M12 15V9"/> <circle cx="12" cy="6" r="3"/></svg>
-                  <span class="flip-name" data-i18n="hobbies.making">Making my own small games</span>
-                  <button class="toggle-btn" type="button" data-flip-open aria-expanded="false" aria-controls="flip-making-back">
-                    <span data-i18n="toggle.more">Show more</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/> <path d="M21 3v5h-5"/></svg>
-                  </button>
-                </div>
-                <div class="flip-face flip-back" id="flip-making-back">
-                  <p class="flip-title" data-i18n="hobbies.making.back">I make games in Unity</p>
-                  <img class="flip-photo" src="images/unity.webp" width="800" height="429" loading="lazy" decoding="async"
-                       alt="Screenshot of my 3D room scene in the Unity editor" data-i18n-alt="hobbies.making.alt">
-                  <button class="toggle-btn" type="button" data-flip-close>
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/> <path d="M19 12H5"/></svg><span data-i18n="toggle.back">Back</span>
-                  </button>
-                </div>
+              <div class="more-text" id="hob-making-more" hidden>
+                <h5 class="more-label" data-i18n="hobbies.making.back">I make games in Unity</h5>
+                <img class="hobby-photo" src="images/unity.webp" width="800" height="429" loading="lazy" decoding="async"
+                     alt="Screenshot of my 3D room scene in the Unity editor" data-i18n-alt="hobbies.making.alt">
               </div>
             </li>
           </ul>
           <ul class="hobby-list">
             <li class="hobby"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12.296 3.464 3.02 3.956"/> <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/> <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/> <path d="m6.18 5.276 3.1 3.899"/></svg><span data-i18n="hobbies.films">Films and series</span></li>
             <li class="hobby"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12q2.5 2 5 0t5 0 5 0 5 0"/> <path d="M2 19q2.5 2 5 0t5 0 5 0 5 0"/> <path d="M2 5q2.5 2 5 0t5 0 5 0 5 0"/></svg><span data-i18n="hobbies.swimming">Swimming</span></li>
-            <li class="hobby"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/> <path d="M15 5.764v15"/> <path d="M9 3.236v15"/></svg><span data-i18n="hobbies.map">Guessing countries on a map</span></li>
+            <li class="hobby"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/> <path d="M15 5.764v15"/> <path d="M9 3.236v15"/></svg><span data-i18n="hobbies.map">Recognizing countries by their location on the world map</span></li>
           </ul>
 
           <div class="quiz-card card">
@@ -308,15 +516,28 @@
           <div class="grid grid--2">
             <article class="card">
               <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"/> <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"/> <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"/> <path d="M4 22h16"/> <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/> <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"/></svg></div>
-              <p class="card-strong" data-i18n="achievements.olympiad">Geography olympiad — 3rd place among several schools</p>
+              <h4 class="card-strong" data-i18n="achievements.olympiad">Geography olympiad — 3rd place winner among several schools</h4>
+            </article>
+            <article class="card">
+              <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18h8"/> <path d="M3 22h18"/> <path d="M14 22a7 7 0 1 0 0-14h-1"/> <path d="M9 14h2"/> <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/> <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg></div>
+              <h4 class="card-strong" data-i18n="achievements.biology">Biology olympiad — 1st place winner among 8th-grade students at my school</h4>
             </article>
             <article class="card">
               <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/> <circle cx="12" cy="8" r="6"/></svg></div>
-              <p class="card-strong" data-i18n="achievements.certs">Contest certificates</p>
+              <h4 class="card-strong" data-i18n="achievements.certs">Contest certificates</h4>
               <ul class="tag-list">
-                <li data-i18n="achievements.bear">Russian Bear</li>
+                <li data-i18n="achievements.bear">Russian Bear Cub</li>
                 <li data-i18n="achievements.kangaroo">Kangaroo</li>
                 <li data-i18n="achievements.pony">PONY</li>
+              </ul>
+            </article>
+            <article class="card">
+              <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/> <path d="M20.054 15.987H3.946"/></svg></div>
+              <h4 class="card-strong" data-i18n="achievements.online">Online courses (Stepik)</h4>
+              <p class="card-label" data-i18n="achievements.onlineStatus">Both completed</p>
+              <ul class="more-list">
+                <li data-i18n="achievements.online.1">“White Hacker” – ethical hacking (CyberED)</li>
+                <li data-i18n="achievements.online.2">Introduction to Programming (C++)</li>
               </ul>
             </article>
           </div>
@@ -337,8 +558,7 @@
             <article class="card project">
               <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/> <path d="m9 12 2 2 4-4"/></svg></div>
               <p class="card-label" data-i18n="projects.p1.tag">Web security</p>
-              <h3 id="p1-title" data-i18n="projects.p1.title">PortSwigger Web Security Academy</h3>
-              <p data-i18n="projects.p1.text">I completed all assigned labs about SQL injection and other web vulnerabilities.</p>
+              <h3 id="p1-title" lang="en" data-i18n="projects.p1.title">PortSwigger Web Security Academy</h3>
               <div class="card-actions">
               <button class="btn btn--primary btn--small" type="button" data-modal="modal-p1" aria-haspopup="dialog" aria-describedby="p1-title">
                 <span data-i18n="projects.more">More details</span>
@@ -346,10 +566,9 @@
               </div>
             </article>
             <article class="card project">
-              <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/> <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/> <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></svg></div>
+              <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 6 4 14"/> <path d="M12 6v14"/> <path d="M8 8v12"/> <path d="M4 4v16"/></svg></div>
               <p class="card-label" data-i18n="projects.p2.tag">Team project · Frontend</p>
-              <h3 id="p2-title" data-i18n="projects.p2.title">Steam-like web store</h3>
-              <p data-i18n="projects.p2.text">Team project in the Web Development course. I was the frontend developer.</p>
+              <h3 id="p2-title" data-i18n="projects.p2.title">GameLib</h3>
               <div class="card-actions">
               <button class="btn btn--primary btn--small" type="button" data-modal="modal-p2" aria-haspopup="dialog" aria-describedby="p2-title">
                 <span data-i18n="projects.more">More details</span>
@@ -362,10 +581,9 @@
               </div>
             </article>
             <article class="card project">
-              <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 17a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2Z"/> <path d="M6 15v-2"/> <path d="M12 15V9"/> <circle cx="12" cy="6" r="3"/></svg></div>
-              <p class="card-label" data-i18n="projects.p3.tag">Hobby</p>
-              <h3 id="p3-title" data-i18n="projects.p3.title">My own games</h3>
-              <p data-i18n="projects.p3.text">I make small games as a hobby.</p>
+              <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="6" x2="10" y1="11" y2="11"/> <line x1="8" x2="8" y1="9" y2="13"/> <line x1="15" x2="15.01" y1="12" y2="12"/> <line x1="18" x2="18.01" y1="10" y2="10"/> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg></div>
+              <p class="card-label" data-i18n="projects.p3.tag">Programming Principles II</p>
+              <h3 id="p3-title" data-i18n="projects.p3.title">Pygame games: Snake and Paint</h3>
               <div class="card-actions">
               <button class="btn btn--primary btn--small" type="button" data-modal="modal-p3" aria-haspopup="dialog" aria-describedby="p3-title">
                 <span data-i18n="projects.more">More details</span>
@@ -383,7 +601,7 @@
         <div class="section-head">
           <p class="eyebrow"><span class="eyebrow-num">04</span><span class="eyebrow-sep" aria-hidden="true">—</span><span data-i18n="plans.eyebrow">plans</span></p>
           <h2 class="section-title" id="plans-title" data-i18n="plans.title">Future plans</h2>
-          <p class="lead" data-i18n="plans.text">My goal is to become a game developer or to work in the 3D field.</p>
+          <p class="lead" data-i18n="plans.text">My goal is to become a game developer and work in the 3D field.</p>
         </div>
 
         <div class="section-body">
@@ -407,7 +625,7 @@
         <div class="section-head">
           <p class="eyebrow"><span class="eyebrow-num">05</span><span class="eyebrow-sep" aria-hidden="true">—</span><span data-i18n="skills.eyebrow">skills</span></p>
           <h2 class="section-title" id="skills-title" data-i18n="skills.title">Skills playground</h2>
-          <p class="lead" data-i18n="skills.text">Tools and topics I have worked with. The blocks follow real physics.</p>
+          <p class="lead" data-i18n="skills.text">Technologies and topics from my studies and projects. Grab any block and throw it.</p>
         </div>
 
         <div class="section-body">
@@ -425,16 +643,25 @@
           </div>
 
           <h3 class="sub-title" data-i18n="skills.listTitle">All skills as a list</h3>
-          <ul class="tag-list skills-list" id="skills-list">
+          <ul class="tag-list skills-list" id="skills-list" lang="en">
               <li>HTML</li>
               <li>CSS</li>
               <li>JavaScript</li>
-              <li>Unity</li>
+              <li>TypeScript</li>
+              <li>Angular</li>
+              <li>Python</li>
+              <li>Django</li>
+              <li>REST API</li>
+              <li>C++</li>
               <li>C#</li>
+              <li>Unity</li>
+              <li>Pygame</li>
+              <li>SQL</li>
+              <li>PostgreSQL</li>
+              <li>Pandas</li>
               <li>Git</li>
               <li>GitHub</li>
               <li>TCP/IP</li>
-              <li>SQL</li>
               <li>Linear Algebra</li>
               <li>Statistics</li>
               <li>Web Security</li>
@@ -472,7 +699,7 @@
 
           <div class="privacy card">
             <h3 class="privacy-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/> <path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="privacy.title">Privacy</span></h3>
-            <p data-i18n="privacy.text">This website does not collect or store your personal data. The contact form only opens your email app.</p>
+            <p data-i18n="privacy.text">This website does not collect or store your personal data. Fonts are loaded from Google Fonts. The contact form only opens your email app.</p>
           </div>
         </div>
 
@@ -494,7 +721,7 @@
 
             <div class="field">
               <label for="message" data-i18n="form.message">Message</label>
-              <textarea id="message" name="message" rows="5" maxlength="1000" required aria-describedby="message-error"></textarea>
+              <textarea id="message" name="message" rows="5" maxlength="300" required aria-describedby="message-error"></textarea>
               <p class="field-error" id="message-error" aria-live="polite"></p>
             </div>
 
@@ -513,7 +740,7 @@
       <div class="modal-box">
         <button class="modal-close" type="button" data-modal-close aria-label="Close" data-i18n-aria-label="modal.close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button>
         <p class="eyebrow" data-i18n="projects.p1.tag">Web security</p>
-        <h2 class="modal-title" id="modal-p1-title" data-i18n="projects.p1.title">PortSwigger Web Security Academy</h2>
+        <h2 class="modal-title" id="modal-p1-title" lang="en" data-i18n="projects.p1.title">PortSwigger Web Security Academy</h2>
         <p class="modal-text" id="modal-p1-text" data-i18n="projects.p1.more">I completed all assigned labs of the Web Security Academy. I practiced finding and exploiting web vulnerabilities such as SQL injection in a safe training environment.</p>
       </div>
     </dialog>
@@ -521,8 +748,8 @@
       <div class="modal-box">
         <button class="modal-close" type="button" data-modal-close aria-label="Close" data-i18n-aria-label="modal.close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button>
         <p class="eyebrow" data-i18n="projects.p2.tag">Team project · Frontend</p>
-        <h2 class="modal-title" id="modal-p2-title" data-i18n="projects.p2.title">Steam-like web store</h2>
-        <p class="modal-text" id="modal-p2-text" data-i18n="projects.p2.more">A team project from the Web Development course. I was the frontend developer: I built the pages and the user interface.</p>
+        <h2 class="modal-title" id="modal-p2-title" data-i18n="projects.p2.title">GameLib</h2>
+        <p class="modal-text" id="modal-p2-text" data-i18n="projects.p2.more">A team project from the Web Development course: a game library web app built with Angular and Django. I was the frontend developer: I built the pages and the user interface.</p>
         <a class="btn btn--primary" href="https://github.com/Elsa-Yanke/web-dev-project-2026" target="_blank" rel="noopener noreferrer">
           <svg class="icon icon--brand" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span data-i18n="projects.p2.link">View on GitHub</span>
           <span class="visually-hidden" data-i18n="newTab">(opens in a new tab)</span>
@@ -532,9 +759,9 @@
     <dialog class="modal" id="modal-p3" aria-labelledby="modal-p3-title" aria-describedby="modal-p3-text" aria-modal="true">
       <div class="modal-box">
         <button class="modal-close" type="button" data-modal-close aria-label="Close" data-i18n-aria-label="modal.close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button>
-        <p class="eyebrow" data-i18n="projects.p3.tag">Hobby</p>
-        <h2 class="modal-title" id="modal-p3-title" data-i18n="projects.p3.title">My own games</h2>
-        <p class="modal-text" id="modal-p3-text" data-i18n="projects.p3.more">I make small games in Unity as a hobby. I want to grow this into a career in game development or 3D.</p>
+        <p class="eyebrow" data-i18n="projects.p3.tag">Programming Principles II</p>
+        <h2 class="modal-title" id="modal-p3-title" data-i18n="projects.p3.title">Pygame games: Snake and Paint</h2>
+        <p class="modal-text" id="modal-p3-text" data-i18n="projects.p3.more">Two projects in Python and Pygame: Snake, a classic arcade game, and Paint, a drawing app. I used sprites, keyboard and mouse input, timers, fonts and sound, and defended both projects.</p>
       </div>
     </dialog>
   </main>
@@ -549,14 +776,11 @@
     </div>
   </footer>
 
-  <!-- Order matters: texts first, then the language logic, then the rest -->
-  <script src="js/translations.js" defer></script>
-  <script src="js/i18n.js" defer></script>
+  <!-- The other scripts (translations.js and i18n.js are already loaded in <head>) -->
   <script src="js/nav.js" defer></script>
   <script src="js/form.js" defer></script>
   <script src="js/quiz.js" defer></script>
   <script src="js/accordion.js" defer></script>
-  <script src="js/flip.js" defer></script>
   <script src="js/modal.js" defer></script>
   <script src="js/vendor/matter.min.js" defer></script>
   <script src="js/skills-physics.js" defer></script>

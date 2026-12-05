@@ -39,7 +39,7 @@
     if (fieldName === "message") {
       if (value === "") return "form.err.messageEmpty";
       if (value.length < 10) return "form.err.messageShort";
-      if (value.length > 1000) return "form.err.messageLong";
+      if (value.length > 300) return "form.err.messageLong"; // short, so the mailto link works in every email app
     }
     return "";
   }

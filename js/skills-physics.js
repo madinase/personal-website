@@ -47,13 +47,23 @@
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   /* ---------- settings ---------- */
-  var BLOCK_HEIGHT = 40;
+  var BLOCK_HEIGHT = 38;   // changed by updateBlockSize() for small boxes
   var BLOCK_RADIUS = 8;
-  var PADDING_X = 18;      // space between text and block edge
+  var PADDING_X = 15;      // space between text and block edge
   var WALL = 200;          // thick walls: fast blocks cannot jump through them
   var STEP = 1000 / 60;    // physics step in ms (60 times per second)
   var MAX_SPEED = 35;
-  var FONT = '500 14px "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace';
+  var DROP_DELAY = 90;     // ms between two falling blocks
+  var FONT_FAMILY = '"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace';
+  var FONT = "500 13.5px " + FONT_FAMILY;
+
+  /* Smaller blocks on phones, so all skills fit into the box */
+  function updateBlockSize() {
+    var small = width < 520;
+    BLOCK_HEIGHT = small ? 32 : 38;
+    PADDING_X = small ? 10 : 15;
+    FONT = (small ? "500 12px " : "500 13.5px ") + FONT_FAMILY;
+  }
 
   // Labels come from the text list in index.html
   var labels = [];
@@ -109,6 +119,7 @@
     canvas.style.width = width + "px";
     canvas.style.height = height + "px";
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    updateBlockSize();
   }
 
   /* 4 static walls just outside the visible box */
@@ -142,7 +153,7 @@
       density: 0.002,
       angle: angle || 0
     });
-    body.plugin.skill = { label: label, w: w, accent: index % 4 === 0 ? 1 : index % 4 === 2 ? 2 : 0 };
+    body.plugin.skill = { label: label, w: w, h: BLOCK_HEIGHT, font: FONT, accent: index % 4 === 0 ? 1 : index % 4 === 2 ? 2 : 0 };
     blocks.push(body);
     Composite.add(engine.world, body);
     return body;
@@ -165,7 +176,7 @@
         var w = blockWidth(label);
         var x = random(w / 2 + 8, Math.max(w / 2 + 8, width - w / 2 - 8));
         createBlock(label, index, x, BLOCK_HEIGHT, random(-0.4, 0.4));
-      }, index * 130);
+      }, index * DROP_DELAY);
       dropTimers.push(timer);
     });
   }
@@ -201,10 +212,11 @@
     for (var i = 0; i < blocks.length; i++) {
       var b = blocks[i];
       var half = b.plugin.skill.w / 2;
+      var bh = b.plugin.skill.h;
       var minX = Math.min(half, width / 2);
       var maxX = Math.max(width - half, width / 2);
-      var minY = BLOCK_HEIGHT / 2;
-      var maxY = height - BLOCK_HEIGHT / 2;
+      var minY = bh / 2;
+      var maxY = height - bh / 2;
       var x = b.position.x;
       var y = b.position.y;
       var outside = x < minX - 20 || x > maxX + 20 || y < minY - 20 || y > maxY + 20;
@@ -255,7 +267,7 @@
       ctx.translate(b.position.x, b.position.y);
       ctx.rotate(b.angle);
 
-      roundedRect(-info.w / 2, -BLOCK_HEIGHT / 2, info.w, BLOCK_HEIGHT, BLOCK_RADIUS);
+      roundedRect(-info.w / 2, -info.h / 2, info.w, info.h, BLOCK_RADIUS);
       ctx.fillStyle = colors.block;
       ctx.fill();
       ctx.lineWidth = active ? 2 : 1;
@@ -266,6 +278,7 @@
       ctx.stroke();
 
       ctx.fillStyle = colors.text;
+      ctx.font = info.font;
       ctx.fillText(info.label, 0, 1);
       ctx.restore();
     }

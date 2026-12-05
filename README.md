@@ -10,14 +10,14 @@ It is a one-page static website in three languages: Kazakh, Russian and English.
 ## Features
 
 - Design (iteration 3): dark "developer tool" style — near-black background, grid pattern, thin borders, blue/violet accents, Inter + IBM Plex Mono fonts
-- Sections: Home (with a terminal-style facts block), Education (with subjects), Hobbies and achievements, Projects, Future plans, Skills playground, Contact
+- Sections: Home (with a terminal-style facts block), Education (timeline + 11 subjects), Hobbies and achievements, Projects, Future plans, Skills playground, Contact
 - Language switcher ҚАЗ | РУС | ENG in the header; the choice is saved in `localStorage` (key `lang`)
 - Responsive design from 360 px to 1920 px; hamburger menu below 768 px
 - Mini-game "Guess the country": 5 questions, flags drawn with SVG in code, score and "Play again"
 - Photos of KBTU and School No.15 (own photos, WebP, lazy loading, translated alt text)
-- Subject cards with "Show more" / "Hide" (accordion), flip cards for hobbies, "More details" windows for projects (`<dialog>`)
-- Contact form with validation; on success it opens the visitor's email app (`mailto:`). No data is sent to a server or stored
-- Skills playground: skill blocks fall with real physics (Matter.js) and can be dragged and thrown with the mouse or a finger; a normal text list of the same skills is shown below
+- Subject and hobby cards with "Show more" / "Hide" (accordion), "More details" windows for projects (`<dialog>`)
+- Contact form with validation; on success it opens the visitor's email app (`mailto:`). No data is sent to a server or stored. Message limit: 300 characters
+- Skills playground: skill blocks fall with real physics (Matter.js) and can be dragged and thrown with the mouse or a finger (21 skills); a normal text list of the same skills is shown below
 - Grid lines glow around the mouse cursor (desktop only) and sections fade in on scroll; both are switched off with "reduce motion"
 - Accessibility: semantic HTML, one `h1`, skip link, visible focus, `aria-expanded`, `aria-pressed`, correct `lang` attribute, contrast at least 4.5:1
 
@@ -34,12 +34,13 @@ js/quiz.js            "Guess the country" mini-game
 js/effects.js         grid glow around the mouse + fade-in on scroll
 js/skills-physics.js skills playground (physics, drag and throw, reset)
 js/vendor/matter.min.js  Matter.js 0.20.0 physics library (MIT License), saved locally
-js/accordion.js       "Show more" / "Hide" on subject cards
-js/flip.js            flip cards in the Hobbies section
+js/accordion.js       "Show more" / "Hide" on subject and hobby cards
 js/modal.js           "More details" windows for projects
 images/kbtu.webp      photo of the KBTU main building (own photo, 68 KB)
 images/school.webp    photo of School No.15 (own photo, 29 KB)
-images/unity.webp     screenshot of my own Unity scene (back of the "Making my own games" card)
+images/unity.webp     screenshot of my own Unity scene (in the "Making my own small games" card)
+favicon.svg           browser tab icon ("MS")
+.htaccess             HTTPS redirect (301) and security headers for InfinityFree
 README.md             this file
 AGENTS.md             rules and acceptance criteria for AI agents and developers
 ```
@@ -62,7 +63,8 @@ Then open http://localhost:8000 in the browser.
 1. Create a free account and a website on InfinityFree.
 2. Open the File Manager (or use FTP, for example FileZilla).
 3. Upload all files and folders into the `htdocs` folder (keep the same structure).
-4. Turn on the free SSL certificate in the control panel, so the site works with HTTPS.
+4. Turn on the free SSL certificate in the control panel. After that, `.htaccess` sends every `http://` visitor to `https://`.
+   Note: `.htaccess` starts with a dot, so some file managers hide it. Make sure it is uploaded too.
 
 ## How to add or change a text
 
@@ -78,6 +80,8 @@ Texts are inserted with `textContent`, so HTML tags inside translations are not 
 - User input is never inserted as HTML.
 - No passwords, keys or other secrets are in this repository.
 - `localStorage` stores only the chosen language (`kk`, `ru` or `en`).
+- Fonts are loaded from Google Fonts (the privacy statement on the site says this).
+- `.htaccess` forces HTTPS and sends `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin`.
 
 ## Third-party resources and licenses
 
