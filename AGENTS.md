@@ -33,17 +33,19 @@ js/i18n.js            language switcher, saves language in localStorage (window.
 js/nav.js             hamburger menu (aria-expanded, Esc to close)
 js/form.js            contact form validation + mailto link
 js/quiz.js            "Guess the country" mini-game (SVG flags, 5 questions)
-js/effects.js         sakura petals + fade-in on scroll (off with reduced motion)
+js/effects.js         grid glow around the mouse + fade-in on scroll (off with reduced motion)
+js/skills-physics.js  skills playground: Matter.js blocks, drag/throw, walls, reset
+js/vendor/matter.min.js  Matter.js 0.20.0 (MIT), local copy — never load it from a CDN
 js/accordion.js       "Show more" / "Hide" on subject cards (aria-expanded, aria-controls)
 js/flip.js            hobby flip cards (aria-expanded, focus moves to the visible side)
 js/modal.js           project "More details" windows (<dialog>, Esc, X, background click)
-images/               own photos only (kbtu.webp, school.webp), WebP, at most 200 KB each
+images/               own images only (kbtu.webp, school.webp, unity.webp), WebP, at most 200 KB each
 README.md             project description for people
 AGENTS.md             this file
 ```
 
 Script order at the end of `index.html` (all with `defer`) must stay:
-`translations.js` → `i18n.js` → `nav.js` → `form.js` → `quiz.js` → `accordion.js` → `flip.js` → `modal.js` → `effects.js`.
+`translations.js` → `i18n.js` → `nav.js` → `form.js` → `quiz.js` → `accordion.js` → `flip.js` → `modal.js` → `vendor/matter.min.js` → `skills-physics.js` → `effects.js`.
 
 ## 3. How to run locally
 
@@ -109,7 +111,7 @@ There is no build step. The files in the repository are exactly the files on the
 - Hamburger uses `aria-expanded` and `aria-controls`; language buttons use `aria-pressed`.
 - `<html lang>` must match the current language (`i18n.js` does this).
 - Form fields: `<label for>`, error text connected with `aria-describedby`, `aria-invalid` on errors.
-- Respect `prefers-reduced-motion`: no petals, no fade-in, no floating avatar.
+- Respect `prefers-reduced-motion`: no grid glow, no fade-in, no blinking cursor; skill blocks are placed already lying (no falling) but can still be dragged.
 - Touch targets at least 44 × 44 px.
 - Toggle buttons (accordion, flip cards) are real `<button>`s with `aria-expanded` and `aria-controls`.
   If the label changes ("Show more" → "Hide"), change the `data-i18n` key of the label, not only the text.
@@ -117,11 +119,15 @@ There is no build step. The files in the repository are exactly the files on the
 - Modal windows: `<dialog>` + `showModal()`, `aria-labelledby`, a close button with a translated `aria-label`,
   Esc closes, background click closes, focus returns to the button that opened the window.
 - Flip cards with reduced motion: no 3D rotation, the sides are only swapped.
+- The physics canvas is decorative (`aria-hidden="true"`, not focusable). The same skills must stay in the text list `#skills-list`; the block labels are read from that list.
+- The grid glow works only with a mouse (`hover: hover` and `pointer: fine`), never on touch screens.
 
 ### CSS
 - Mobile first: base styles for small screens, `@media (min-width: ...)` for bigger ones.
 - Breakpoint for the hamburger menu: **768 px**.
 - Use CSS variables from `:root`. Do not add new colors without a contrast check.
+- Style (iteration 3): dark background, thin borders, radius 8 px, accents only `--accent` (blue) and `--accent-2` (violet).
+- Fonts: Inter (text) and IBM Plex Mono (labels, tags, code). Check Kazakh letters (ә ғ қ ң ө ұ ү һ і) before changing a font.
 - No horizontal scroll at 360 px.
 
 ### Performance (NFR-06)
@@ -164,8 +170,9 @@ User stories:
 3. Reload the page; the language must stay the same.
 4. Open browser DevTools → Console: there must be no errors.
 5. Run Lighthouse (Performance ≥ 80, Accessibility ≥ 90).
-6. Turn on "reduce motion" in the OS settings; petals and animations must stop.
-7. Check all AC-01 … AC-12 from the table above.
+6. Turn on "reduce motion" in the OS settings; animations must stop and the skill blocks must not fall.
+7. Skills playground: blocks stay inside the box after hard throws; Reset drops them again; works with a finger on a phone.
+8. Check all AC-01 … AC-12 from the table above.
 
 ## 7. How to add a new text or section
 
