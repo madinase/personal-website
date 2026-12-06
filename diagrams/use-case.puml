@@ -1,0 +1,51 @@
+@startuml
+title Use-case diagram - Personal website of Madina Sakpanova
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Visitor" as Visitor
+actor "KBTU Teacher" as Teacher
+actor "Recruiter / Employer" as Recruiter
+actor "Classmate" as Classmate
+actor "Email app (visitor)" as Mail
+
+Teacher --|> Visitor
+Recruiter --|> Visitor
+Classmate --|> Visitor
+
+rectangle "Personal website" {
+  usecase "View introduction" as UC1
+  usecase "Change language\n(KK / RU / EN)" as UC2
+  usecase "Save language choice" as UC3
+  usecase "View education\nand timeline" as UC4
+  usecase "View hobbies\nand achievements" as UC5
+  usecase "View projects" as UC6
+  usecase "View future plans" as UC7
+  usecase "Send message\nwith contact form" as UC8
+  usecase "Validate form fields" as UC9
+  usecase "Show error message\nin current language" as UC10
+  usecase "Read privacy statement" as UC11
+  usecase "Explore world map" as UC12
+  usecase "Show country\nand capital" as UC13
+  usecase "Open details\n(subjects, hobbies, projects)" as UC14
+  usecase "Play with\nskill blocks" as UC15
+}
+
+Visitor -- UC1
+Visitor -- UC2
+Visitor -- UC4
+Visitor -- UC5
+Visitor -- UC6
+Visitor -- UC7
+Visitor -- UC8
+Visitor -- UC11
+Visitor -- UC12
+Visitor -- UC14
+Visitor -- UC15
+
+UC2 ..> UC3 : <<include>>
+UC8 ..> UC9 : <<include>>
+UC10 ..> UC8 : <<extend>>
+UC12 ..> UC13 : <<include>>
+UC8 -- Mail
+@enduml

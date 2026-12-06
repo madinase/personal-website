@@ -1,0 +1,37 @@
+sequenceDiagram
+    actor V as Visitor
+    participant B as Language button
+    participant I as i18n.js
+    participant T as translations.js
+    participant D as DOM (page)
+    participant L as localStorage
+
+    Note over V,L: Part 1 - Visitor changes the language
+    V->>B: Click "ҚАЗ"
+    B->>I: setLanguage("kk")
+    I->>T: Get texts for "kk"
+    T-->>I: Object with all Kazakh texts
+    loop For every element with data-i18n
+        I->>D: Set textContent to Kazakh text
+    end
+    I->>D: Update placeholders, alt and aria-label
+    I->>D: Set html lang attribute to "kk"
+    I->>D: Set document.title to Kazakh title
+    I->>D: Set aria-pressed = true on ҚАЗ button
+    I->>L: setItem("lang", "kk")
+    D-->>V: Page is shown in Kazakh
+
+    Note over V,L: Part 2 - Visitor reloads the page
+    V->>D: Reload page
+    D->>I: DOMContentLoaded event
+    I->>L: getItem("lang")
+    alt Saved value found
+        L-->>I: "kk"
+    else Nothing saved or storage blocked
+        L-->>I: null or error
+        I->>I: Use default language "en"
+    end
+    I->>T: Get texts for chosen language
+    T-->>I: Texts
+    I->>D: Update all texts, html lang and document.title
+    D-->>V: Page is shown in the saved language

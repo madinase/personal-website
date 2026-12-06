@@ -1,0 +1,55 @@
+@startuml
+title Component diagram - Personal website
+skinparam componentStyle uml2
+
+node "InfinityFree server (HTTPS)" {
+  artifact "Static files\n(html, css, js, images, .htaccess)" as Files
+}
+
+node "Visitor browser" {
+  component "index.html\n(page, sections)" as HTML
+  component "style.css" as CSS
+  component "translations.js" as TR
+  component "i18n.js" as I18N
+  component "nav.js" as NAV
+  component "form.js" as FORM
+  component "accordion.js" as ACC
+  component "modal.js" as MODAL
+  component "world-map.js" as MAP
+  component "world-map.svg" as SVG
+  component "skills-physics.js" as PHYS
+  component "matter.min.js\n(Matter.js)" as MATTER
+  component "effects.js" as FX
+  database "localStorage\n(key: lang)" as LS
+
+  interface "DOM API" as IDOM
+  interface "Language\n(t, getLanguage, onChange)" as ILANG
+  interface "Web Storage API" as ISTORE
+}
+
+component "Google Fonts\n(Inter, IBM Plex Mono)" as GF
+component "Email app (visitor)" as MAIL
+
+Files ..> HTML : <<manifest>>
+
+I18N - ILANG
+LS - ISTORE
+HTML - IDOM
+
+HTML ..> CSS : <<use>>
+CSS ..> GF : <<use>>
+I18N ..> TR : <<use>>
+I18N ..> ISTORE : <<use>>
+I18N ..> IDOM : <<use>>
+
+NAV ..> ILANG : <<use>>
+FORM ..> ILANG : <<use>>
+FORM ..> MAIL : <<use>> mailto
+ACC ..> ILANG : <<use>>
+MODAL ..> IDOM : <<use>>
+MAP ..> ILANG : <<use>>
+MAP ..> SVG : <<use>>
+PHYS ..> MATTER : <<use>>
+PHYS ..> IDOM : <<use>>
+FX ..> IDOM : <<use>>
+@enduml
