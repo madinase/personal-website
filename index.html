@@ -93,7 +93,7 @@
             <p class="eyebrow eyebrow--pill"><span class="status-dot" aria-hidden="true"></span><span data-i18n="home.eyebrow">personal website</span></p>
           </div>
           <h1 id="home-title" data-i18n="home.title">Hi, I am Madina Sakpanova</h1>
-          <p class="lead" data-i18n="home.intro">I am a 3rd-year Information Systems student at KBTU.</p>
+          <p class="lead" data-i18n="home.intro">I am a 3rd-year student of the Information Systems program at the School of Information Technology and Engineering, Kazakh-British Technical University (KBTU).</p>
           <p class="lead" data-i18n="home.goal">I want to become a game developer and work in the 3D field.</p>
           <div class="hero-buttons">
             <a class="btn btn--primary" href="#projects"><span data-i18n="home.btnProjects">See my projects</span></a>
@@ -121,29 +121,11 @@
     <!-- ===== EDUCATION + SUBJECTS ===== -->
     <section class="section" id="education" aria-labelledby="education-title">
       <div class="container section-grid reveal">
-        <div class="section-head">
+        <div class="section-head section-head--education">
           <p class="eyebrow"><span class="eyebrow-num">01</span><span class="eyebrow-sep" aria-hidden="true">—</span><span data-i18n="education.eyebrow">education</span></p>
           <h2 class="section-title" id="education-title" data-i18n="education.title">Education</h2>
-        </div>
 
-        <div class="section-body">
-          <div class="grid grid--2">
-            <article class="card card--media">
-              <img class="card-photo card-photo--kbtu" src="images/kbtu.webp" width="800" height="314" loading="lazy" decoding="async"
-                   alt="Main building of KBTU in Almaty with columns" data-i18n-alt="education.kbtuAlt">
-              <p class="card-label" data-i18n="education.uniLabel">University</p>
-              <h3 data-i18n="education.uniName">KBTU — Kazakh-British Technical University</h3>
-              <p data-i18n="education.uniMajor">Information Systems, 3rd year</p>
-            </article>
-            <article class="card card--media">
-              <img class="card-photo" src="images/school.webp" width="800" height="450" loading="lazy" decoding="async"
-                   alt="Building of School No.15 named after K. Azerbayev" data-i18n-alt="education.schoolAlt">
-              <p class="card-label" data-i18n="education.schoolLabel">School</p>
-              <h3 data-i18n="education.schoolName">School No.15 named after K. Azerbayev</h3>
-            </article>
-          </div>
-
-          <h3 class="sub-title" data-i18n="education.timelineTitle">My education path</h3>
+          <h3 class="sub-title timeline-title" data-i18n="education.timelineTitle">My education path</h3>
           <ol class="timeline">
             <li class="timeline-item">
               <time class="timeline-year" datetime="2013">2013</time>
@@ -166,6 +148,24 @@
               <span class="timeline-text" data-i18n="education.timeline.5">3rd year</span>
             </li>
           </ol>
+        </div>
+
+        <div class="section-body">
+          <div class="grid grid--2">
+            <article class="card card--media">
+              <img class="card-photo card-photo--kbtu" src="images/kbtu.webp" width="800" height="314" loading="lazy" decoding="async"
+                   alt="Main building of KBTU in Almaty with columns" data-i18n-alt="education.kbtuAlt">
+              <p class="card-label" data-i18n="education.uniLabel">University</p>
+              <h3 data-i18n="education.uniName">KBTU — Kazakh-British Technical University</h3>
+              <p data-i18n="education.uniMajor">Information Systems, 3rd year</p>
+            </article>
+            <article class="card card--media">
+              <img class="card-photo" src="images/school.webp" width="800" height="450" loading="lazy" decoding="async"
+                   alt="Building of School No.15 named after K. Azerbayev" data-i18n-alt="education.schoolAlt">
+              <p class="card-label" data-i18n="education.schoolLabel">School</p>
+              <h3 data-i18n="education.schoolName">School No.15 named after K. Azerbayev</h3>
+            </article>
+          </div>
 
           <h3 class="sub-title" data-i18n="subjects.completed">Completed courses</h3>
           <div class="grid grid--2 subject-grid">
@@ -505,11 +505,58 @@
             <li class="hobby"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/> <path d="M15 5.764v15"/> <path d="M9 3.236v15"/></svg><span data-i18n="hobbies.map">Recognizing countries by their location on the world map</span></li>
           </ul>
 
-          <div class="quiz-card card">
-            <h3 class="quiz-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/> <path d="M2 12h20"/></svg><span data-i18n="quiz.title">Mini-game: Guess the country</span></h3>
-            <div id="quiz" class="quiz">
-              <noscript><p>Please turn on JavaScript to play the game.</p></noscript>
+          <!-- Interactive world map (js/world-map.js loads images/world-map.svg) -->
+          <div class="map-card card" id="world-map-card">
+            <h3 class="map-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/> <path d="M2 12h20"/></svg><span data-i18n="map.title">World map</span></h3>
+            <p class="map-hint" data-i18n="map.hint">Point at or tap a highlighted country to see its capital.</p>
+            <!-- Decorative for screen readers: the same countries are in the button list below -->
+            <div class="map-frame" id="world-map" aria-hidden="true">
+              <div class="map-tooltip" id="map-tooltip" hidden></div>
             </div>
+            <p class="map-status" id="map-status" role="status" aria-live="polite"></p>
+            <h4 class="more-label" data-i18n="map.listTitle">Countries on the map</h4>
+            <ul class="map-list" id="map-list">
+              <li><button class="map-btn" type="button" data-country="kz" aria-pressed="false"><span data-i18n="map.kz.name">Kazakhstan</span></button></li>
+              <li><button class="map-btn" type="button" data-country="ru" aria-pressed="false"><span data-i18n="map.ru.name">Russia</span></button></li>
+              <li><button class="map-btn" type="button" data-country="cn" aria-pressed="false"><span data-i18n="map.cn.name">China</span></button></li>
+              <li><button class="map-btn" type="button" data-country="kg" aria-pressed="false"><span data-i18n="map.kg.name">Kyrgyzstan</span></button></li>
+              <li><button class="map-btn" type="button" data-country="uz" aria-pressed="false"><span data-i18n="map.uz.name">Uzbekistan</span></button></li>
+              <li><button class="map-btn" type="button" data-country="tm" aria-pressed="false"><span data-i18n="map.tm.name">Turkmenistan</span></button></li>
+              <li><button class="map-btn" type="button" data-country="tj" aria-pressed="false"><span data-i18n="map.tj.name">Tajikistan</span></button></li>
+              <li><button class="map-btn" type="button" data-country="mn" aria-pressed="false"><span data-i18n="map.mn.name">Mongolia</span></button></li>
+              <li><button class="map-btn" type="button" data-country="ir" aria-pressed="false"><span data-i18n="map.ir.name">Iran</span></button></li>
+              <li><button class="map-btn" type="button" data-country="tr" aria-pressed="false"><span data-i18n="map.tr.name">Turkey</span></button></li>
+              <li><button class="map-btn" type="button" data-country="sa" aria-pressed="false"><span data-i18n="map.sa.name">Saudi Arabia</span></button></li>
+              <li><button class="map-btn" type="button" data-country="in" aria-pressed="false"><span data-i18n="map.in.name">India</span></button></li>
+              <li><button class="map-btn" type="button" data-country="jp" aria-pressed="false"><span data-i18n="map.jp.name">Japan</span></button></li>
+              <li><button class="map-btn" type="button" data-country="kr" aria-pressed="false"><span data-i18n="map.kr.name">South Korea</span></button></li>
+              <li><button class="map-btn" type="button" data-country="id" aria-pressed="false"><span data-i18n="map.id.name">Indonesia</span></button></li>
+              <li><button class="map-btn" type="button" data-country="vn" aria-pressed="false"><span data-i18n="map.vn.name">Vietnam</span></button></li>
+              <li><button class="map-btn" type="button" data-country="ua" aria-pressed="false"><span data-i18n="map.ua.name">Ukraine</span></button></li>
+              <li><button class="map-btn" type="button" data-country="pl" aria-pressed="false"><span data-i18n="map.pl.name">Poland</span></button></li>
+              <li><button class="map-btn" type="button" data-country="de" aria-pressed="false"><span data-i18n="map.de.name">Germany</span></button></li>
+              <li><button class="map-btn" type="button" data-country="fr" aria-pressed="false"><span data-i18n="map.fr.name">France</span></button></li>
+              <li><button class="map-btn" type="button" data-country="gb" aria-pressed="false"><span data-i18n="map.gb.name">United Kingdom</span></button></li>
+              <li><button class="map-btn" type="button" data-country="es" aria-pressed="false"><span data-i18n="map.es.name">Spain</span></button></li>
+              <li><button class="map-btn" type="button" data-country="it" aria-pressed="false"><span data-i18n="map.it.name">Italy</span></button></li>
+              <li><button class="map-btn" type="button" data-country="no" aria-pressed="false"><span data-i18n="map.no.name">Norway</span></button></li>
+              <li><button class="map-btn" type="button" data-country="se" aria-pressed="false"><span data-i18n="map.se.name">Sweden</span></button></li>
+              <li><button class="map-btn" type="button" data-country="fi" aria-pressed="false"><span data-i18n="map.fi.name">Finland</span></button></li>
+              <li><button class="map-btn" type="button" data-country="eg" aria-pressed="false"><span data-i18n="map.eg.name">Egypt</span></button></li>
+              <li><button class="map-btn" type="button" data-country="ng" aria-pressed="false"><span data-i18n="map.ng.name">Nigeria</span></button></li>
+              <li><button class="map-btn" type="button" data-country="za" aria-pressed="false"><span data-i18n="map.za.name">South Africa</span></button></li>
+              <li><button class="map-btn" type="button" data-country="ke" aria-pressed="false"><span data-i18n="map.ke.name">Kenya</span></button></li>
+              <li><button class="map-btn" type="button" data-country="et" aria-pressed="false"><span data-i18n="map.et.name">Ethiopia</span></button></li>
+              <li><button class="map-btn" type="button" data-country="dz" aria-pressed="false"><span data-i18n="map.dz.name">Algeria</span></button></li>
+              <li><button class="map-btn" type="button" data-country="us" aria-pressed="false"><span data-i18n="map.us.name">United States</span></button></li>
+              <li><button class="map-btn" type="button" data-country="ca" aria-pressed="false"><span data-i18n="map.ca.name">Canada</span></button></li>
+              <li><button class="map-btn" type="button" data-country="mx" aria-pressed="false"><span data-i18n="map.mx.name">Mexico</span></button></li>
+              <li><button class="map-btn" type="button" data-country="br" aria-pressed="false"><span data-i18n="map.br.name">Brazil</span></button></li>
+              <li><button class="map-btn" type="button" data-country="ar" aria-pressed="false"><span data-i18n="map.ar.name">Argentina</span></button></li>
+              <li><button class="map-btn" type="button" data-country="cl" aria-pressed="false"><span data-i18n="map.cl.name">Chile</span></button></li>
+              <li><button class="map-btn" type="button" data-country="au" aria-pressed="false"><span data-i18n="map.au.name">Australia</span></button></li>
+              <li><button class="map-btn" type="button" data-country="nz" aria-pressed="false"><span data-i18n="map.nz.name">New Zealand</span></button></li>
+            </ul>
           </div>
 
           <h3 class="sub-title" data-i18n="achievements.title">Achievements</h3>
@@ -536,8 +583,8 @@
               <h4 class="card-strong" data-i18n="achievements.online">Online courses (Stepik)</h4>
               <p class="card-label" data-i18n="achievements.onlineStatus">Both completed</p>
               <ul class="more-list">
-                <li data-i18n="achievements.online.1">“White Hacker” – ethical hacking (CyberED)</li>
-                <li data-i18n="achievements.online.2">Introduction to Programming (C++)</li>
+                <li><span lang="ru">«Белый хакер»</span> <span data-i18n="achievements.online.1">(White Hacker) — ethical hacking course (CyberED)</span></li>
+                <li><span lang="ru">«Введение в программирование (C++)»</span> <span data-i18n="achievements.online.2">(Introduction to Programming) — C++ basics</span></li>
               </ul>
             </article>
           </div>
@@ -779,7 +826,7 @@
   <!-- The other scripts (translations.js and i18n.js are already loaded in <head>) -->
   <script src="js/nav.js" defer></script>
   <script src="js/form.js" defer></script>
-  <script src="js/quiz.js" defer></script>
+  <script src="js/world-map.js" defer></script>
   <script src="js/accordion.js" defer></script>
   <script src="js/modal.js" defer></script>
   <script src="js/vendor/matter.min.js" defer></script>

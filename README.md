@@ -13,7 +13,7 @@ It is a one-page static website in three languages: Kazakh, Russian and English.
 - Sections: Home (with a terminal-style facts block), Education (timeline + 11 subjects), Hobbies and achievements, Projects, Future plans, Skills playground, Contact
 - Language switcher ҚАЗ | РУС | ENG in the header; the choice is saved in `localStorage` (key `lang`)
 - Responsive design from 360 px to 1920 px; hamburger menu below 768 px
-- Mini-game "Guess the country": 5 questions, flags drawn with SVG in code, score and "Play again"
+- Interactive world map: about 40 countries light up on hover or tap and show "Country – Capital" in KK/RU/EN; the same countries are a keyboard-friendly button list
 - Photos of KBTU and School No.15 (own photos, WebP, lazy loading, translated alt text)
 - Subject and hobby cards with "Show more" / "Hide" (accordion), "More details" windows for projects (`<dialog>`)
 - Contact form with validation; on success it opens the visitor's email app (`mailto:`). No data is sent to a server or stored. Message limit: 300 characters
@@ -30,7 +30,7 @@ js/translations.js    all texts in kk, ru, en (one place for translations)
 js/i18n.js            language switching and saving the language
 js/nav.js             hamburger menu on small screens
 js/form.js            contact form validation and mailto link
-js/quiz.js            "Guess the country" mini-game
+js/world-map.js       interactive world map (hover, tap, country list)
 js/effects.js         grid glow around the mouse + fade-in on scroll
 js/skills-physics.js skills playground (physics, drag and throw, reset)
 js/vendor/matter.min.js  Matter.js 0.20.0 physics library (MIT License), saved locally
@@ -38,6 +38,7 @@ js/accordion.js       "Show more" / "Hide" on subject and hobby cards
 js/modal.js           "More details" windows for projects
 images/kbtu.webp      photo of the KBTU main building (own photo, 68 KB)
 images/school.webp    photo of School No.15 (own photo, 29 KB)
+images/world-map.svg  simplified world map (Natural Earth 1:110m, public domain), 110 KB
 images/unity.webp     screenshot of my own Unity scene (in the "Making my own small games" card)
 favicon.svg           browser tab icon ("MS")
 .htaccess             HTTPS redirect (301) and security headers for InfinityFree
@@ -90,9 +91,12 @@ Texts are inserted with `textContent`, so HTML tags inside translations are not 
 | Inter (Google Fonts) | Main font, supports Kazakh Cyrillic letters | SIL Open Font License 1.1 |
 | IBM Plex Mono (Google Fonts) | Monospace font for labels, tags and code, supports Kazakh Cyrillic letters | SIL Open Font License 1.1 |
 | Matter.js 0.20.0 | Physics in the skills playground (`js/vendor/matter.min.js`) | MIT License |
+| Natural Earth 1:110m countries | Country shapes in `images/world-map.svg` | Public domain |
+| world-atlas 2.0.2 (TopoJSON of Natural Earth) | Source file for the map (only used to generate the SVG, not on the site) | ISC License |
+| d3-geo 3.1.2, topojson-client 3.1.0 | Projection and conversion when generating the SVG (not on the site) | ISC License |
 | Lucide Icons | Interface and hobby icons (inline SVG) | ISC License |
 | Simple Icons | GitHub logo (inline SVG) | CC0 1.0 (GitHub logo is a trademark of GitHub) |
 
 The two photos in `images/` are the author's own photos.
-All other design parts (colors, grid pattern, avatar with initials, terminal block, flag drawings) are made in CSS/JS for this website.
+All other design parts (colors, grid pattern, avatar with initials, terminal block) are made in CSS/JS for this website.
 No real anime characters, logos or copyrighted images are used.

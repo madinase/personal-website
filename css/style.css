@@ -870,121 +870,140 @@ html:not(.js) .menu {
   color: var(--accent);
 }
 
-/* ---------- 10. Quiz ---------- */
-.quiz-card {
+/* ---------- 10. World map (world-map.js) ---------- */
+.map-card {
   margin-top: 16px;
 }
 
-.quiz-title {
+.map-title {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 6px;
 }
 
-.quiz-title .icon {
+.map-title .icon {
   color: var(--accent);
 }
 
-.quiz-screen {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
+.card .map-hint {
+  margin-bottom: 14px;
+  font-size: 0.92rem;
 }
 
-.card .quiz-progress {
-  margin: 0;
-  color: var(--dim);
+.map-frame {
+  position: relative;
+  aspect-ratio: 960 / 420;       /* space is reserved before the SVG loads: no layout jump */
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 16px 16px;
+  overflow: hidden;
+}
+
+.map-frame.is-error {
+  display: none;
+}
+
+.map-frame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Countries: thin grey outlines */
+.map-frame .land {
+  fill: #121215;
+  stroke: #3f3f46;
+  stroke-width: 0.7;               /* in map units (viewBox 960 wide) */
+}
+
+/* The ~40 interactive countries are a bit lighter, so visitors see where to point */
+.map-frame .c {
+  fill: #1e1e24;
+  stroke: #8f8f99;
+  stroke-width: 0.9;
+  cursor: pointer;
+  transition: fill 0.15s ease, stroke 0.15s ease;
+}
+
+.map-frame .c.is-active {
+  fill: rgba(91, 157, 255, 0.6);
+  stroke: var(--accent);
+  stroke-width: 1.6;
+}
+
+.map-tooltip {
+  position: absolute;
+  z-index: 2;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--text);
+  color: var(--bg);              /* 16.9:1 */
   font-family: var(--font-mono);
   font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 10px));
 }
 
-.quiz-ask {
-  margin: 0;
-  font-size: 1.1rem;
-  font-weight: 600;
+.map-tooltip.is-below {
+  transform: translate(-50%, 14px);
 }
 
-.quiz-flag {
-  display: block;
-  width: min(100%, 220px);
-  height: auto;
-  border-radius: 6px;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+.map-tooltip[hidden] {
+  display: none;
 }
 
-.quiz-options {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
-  gap: 8px;
-  width: 100%;
+.card .map-status {
+  min-height: 1.6em;
+  margin: 0 0 4px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
 }
 
-.quiz-option {
+.card .map-error {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* small monospace label above the country list (same look as in the opened cards) */
+.map-card h4.more-label {
+  margin: 8px 0 10px;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.map-list {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 46px;
-  padding: 10px 14px;
-  border-radius: var(--radius);
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.map-btn {
+  min-height: 44px;
+  padding: 0 12px;
   border: 1px solid var(--border-strong);
+  border-radius: 6px;
   background: var(--surface-2);
   color: var(--text);
-  font-weight: 500;
+  font-size: 0.85rem;
   cursor: pointer;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.quiz-option:hover:not(:disabled) {
+.map-btn:hover {
   border-color: var(--accent);
-  background: var(--surface-3);
 }
 
-.quiz-option:disabled {
-  cursor: default;
-  color: var(--text);
-}
-
-.quiz-option.is-correct {
-  border-color: var(--success);
-  background: #121a15;
-}
-
-.quiz-option.is-wrong {
-  border-color: var(--error);
-  background: #1d1213;
-}
-
-.quiz-mark {
-  font-weight: 700;
-}
-
-.card .quiz-feedback {
-  min-height: 1.6em;
-  margin: 0;
-  font-weight: 600;
-}
-
-.card .quiz-feedback.is-correct {
-  color: var(--success);
-}
-
-.card .quiz-feedback.is-wrong {
-  color: var(--error);
-}
-
-.card .quiz-intro {
-  color: var(--muted);
-}
-
-.card .quiz-score {
-  margin: 0;
-  color: var(--text);
-  font-family: var(--font-mono);
-  font-size: 1.6rem;
-  font-weight: 600;
+.map-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);              /* 7.3:1 on the blue */
 }
 
 /* ---------- 11. Plans ---------- */
@@ -1361,7 +1380,19 @@ html:not(.js) .menu {
   break-inside: avoid;
 }
 
-/* Education timeline */
+/* Education timeline (left column under the heading; on mobile: heading → timeline → cards) */
+.timeline-title {
+  margin-top: 28px;
+}
+
+/* The left column is sticky only when the heading + timeline fit on the screen.
+   Measured: up to 502 px high (Kazakh, 1024 px wide) + 96 px sticky offset ≈ 600 px. */
+@media (min-width: 1024px) and (max-height: 640px) {
+  .section-head--education {
+    position: static;
+  }
+}
+
 .timeline {
   position: relative;
   margin: 0;
@@ -1473,7 +1504,8 @@ html:not(.js) .menu {
 /* Without JavaScript: open texts are shown, buttons that need JS are hidden */
 html:not(.js) [data-accordion],
 html:not(.js) .lang-switcher,
-html:not(.js) .playground {
+html:not(.js) .playground,
+html:not(.js) .map-card {
   display: none;
 }
 

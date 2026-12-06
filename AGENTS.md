@@ -10,7 +10,7 @@ Course assignment: **TSIS #01 – Software Engineering** (vibe-coded website). D
 
 **In scope**
 - One static page with sections: Home, Education (timeline + subjects), Hobbies and achievements
-  (with the "Guess the country" quiz), Projects, Future plans, Skills playground, Contact
+  (with an interactive world map), Projects, Future plans, Skills playground, Contact
 - Three languages: Kazakh (`kk`), Russian (`ru`), English (`en`), with a switcher in the header
 - Responsive design from 360 px to 1920 px; hamburger menu below 768 px
 - Contact form with validation that opens the visitor's email app (`mailto:`)
@@ -32,13 +32,14 @@ js/translations.js    ALL texts in kk, ru, en (window.TRANSLATIONS)
 js/i18n.js            language switcher, saves language in localStorage (window.I18n)
 js/nav.js             hamburger menu (aria-expanded, Esc to close)
 js/form.js            contact form validation + mailto link
-js/quiz.js            "Guess the country" mini-game (SVG flags, 5 questions)
+js/world-map.js       interactive world map: loads images/world-map.svg, hover/tap tooltip, country button list
 js/effects.js         grid glow around the mouse + fade-in on scroll (off with reduced motion)
 js/skills-physics.js  skills playground: Matter.js blocks, drag/throw, walls, reset
 js/vendor/matter.min.js  Matter.js 0.20.0 (MIT), local copy — never load it from a CDN
 js/accordion.js       "Show more" / "Hide" on subject and hobby cards (aria-expanded, aria-controls)
 js/modal.js           project "More details" windows (<dialog>, Esc, X, background click)
-images/               own images only (kbtu.webp, school.webp, unity.webp), WebP, at most 200 KB each
+images/               own photos (kbtu.webp, school.webp, unity.webp, WebP, max 200 KB each)
+                      + world-map.svg (generated from Natural Earth 1:110m, public domain; 110 KB)
 favicon.svg           browser tab icon ("MS")
 .htaccess             server settings: http → https redirect (301), security headers
 README.md             project description for people
@@ -47,7 +48,7 @@ AGENTS.md             this file
 
 Script order (all with `defer`) must stay:
 - in `<head>`: a tiny inline script (adds class `js`, sets `<html lang>` from localStorage), then `translations.js` → `i18n.js`;
-- at the end of `<body>`: `nav.js` → `form.js` → `quiz.js` → `accordion.js` → `modal.js` → `vendor/matter.min.js` → `skills-physics.js` → `effects.js`.
+- at the end of `<body>`: `nav.js` → `form.js` → `world-map.js` → `accordion.js` → `modal.js` → `vendor/matter.min.js` → `skills-physics.js` → `effects.js`.
 
 ## 3. How to run locally
 
@@ -71,7 +72,7 @@ There is no build step. The files in the repository are exactly the files on the
 ### General
 - Plain HTML5, CSS3 and JavaScript (ES5/ES2015 level, no modules, no build tools).
 - Every JS file is wrapped in an IIFE: `(function () { "use strict"; ... })();`
-- One JS file = one job. Do not mix menu, form, quiz and effects code.
+- One JS file = one job. Do not mix menu, form, map and effects code.
 - Use only free resources with open licenses. Add every new resource to the license table in `README.md`.
 - Keep comments short and in simple English.
 
@@ -85,7 +86,7 @@ There is no build step. The files in the repository are exactly the files on the
 - Translated attributes: `data-i18n-aria-label`, `data-i18n-alt`, `data-i18n-title`, `data-i18n-content`.
 - If an element contains an icon, put the text in an inner `<span data-i18n="...">`
   (otherwise `textContent` removes the icon).
-- Variables in texts use `{name}`: `I18n.t("quiz.score", { score: 3, total: 5 })`.
+- Variables in texts use `{name}`: `I18n.t("mail.subject", { name: "Aru" })`.
 - Scripts that show texts must listen for language changes: `I18n.onChange(function () { ... })`.
 
 ### Security
@@ -130,9 +131,12 @@ There is no build step. The files in the repository are exactly the files on the
 - Modal windows: `<dialog>` + `showModal()`, `aria-labelledby`, a close button with a translated `aria-label`,
   Esc closes, background click closes, focus returns to the button that opened the window.
 - The physics canvas is decorative (`aria-hidden="true"`, not focusable). The same skills must stay in the text list `#skills-list`; the block labels are read from that list.
+- The world map SVG is decorative (`aria-hidden="true"`). The same ~40 countries must stay as a list of
+  `<button aria-pressed>` under the map; the result ("Country – Capital") goes to a `role="status"` line.
+  The SVG is inserted with `DOMParser` + `importNode`, never with `innerHTML`.
 - The grid glow works only with a mouse (`hover: hover` and `pointer: fine`), never on touch screens.
 - Without JavaScript all texts stay readable: opened card texts are shown, and controls that need JS
-  (language switcher, playground, "Show more" buttons) are hidden.
+  (language switcher, playground, world map, "Show more" buttons) are hidden.
 
 ### CSS
 - Mobile first: base styles for small screens, `@media (min-width: ...)` for bigger ones.
@@ -150,7 +154,7 @@ There is no build step. The files in the repository are exactly the files on the
 
 ## 5. Requirements added during development
 
-- FR-11 "Guess the country" quiz in the Hobbies section: a flag and 3 answers, 5 questions, score and "Play again"; all texts in KK/RU/EN.
+- FR-11 The Hobbies section has an interactive world map: when the visitor points at or taps one of about 40 highlighted countries, its name and capital appear in the current language.
 - FR-12 Subject cards and hobby cards open more details ("Show more" / "Hide"); project cards open a modal window with details. All texts in KK/RU/EN.
 - FR-13 The Education section shows my own photos of KBTU and my school with translated alt text.
 - FR-14 The site has a "skills playground": skill blocks fall with physics and the visitor can drag and throw them; the same skills are also shown as a text list.
@@ -159,7 +163,7 @@ There is no build step. The files in the repository are exactly the files on the
 
 | ID | User story | Test | Expected result |
 |---|---|---|---|
-| AC-01 | US-01 Change language | Click "ҚАЗ" | All texts, buttons, form labels, quiz and the page title change to Kazakh |
+| AC-01 | US-01 Change language | Click "ҚАЗ" | All texts, buttons, form labels, map texts and the page title change to Kazakh |
 | AC-02 | US-01 Change language | Choose "РУС", reload the page | The page stays in Russian |
 | AC-03 | US-02 Teacher sees education | Click "Education" in the menu | Section shows KBTU, Information Systems, 3rd year, School No.15 named after K. Azerbayev |
 | AC-04 | US-03 Recruiter sees projects | Open "Projects" | At least 3 projects with descriptions; links are safe (`noopener noreferrer`) |
@@ -167,10 +171,10 @@ There is no build step. The files in the repository are exactly the files on the
 | AC-06 | US-05 Contact Madina | Submit empty form or wrong email | Error messages appear in the current language |
 | AC-07 | US-05 Contact Madina | Fill all fields correctly, submit | Email app opens with a prepared message to m_sakpanova@kbtu.kz |
 | AC-08 | US-06 Accessible navigation | Use only the Tab key | Every link and button is reached; focus is visible |
-| AC-09 | US-06 Accessible navigation | Use a screen reader | Avatar, icons and flags have meaningful labels or are hidden as decoration |
+| AC-09 | US-06 Accessible navigation | Use a screen reader | Avatar, icons, photos and the map have meaningful labels or are hidden as decoration |
 | AC-10 | US-07 Privacy info | Open "Contact" | Short privacy statement is shown in the current language |
-| AC-11 | US-08 Play quiz | Start the quiz, choose an answer | The site shows if the answer is correct (and the right answer if not); after 5 questions the score is shown with "Play again" |
-| AC-12 | US-08 Play quiz | Play the whole quiz with keyboard only (Tab, Enter) | All buttons work; after an answer focus moves to "Next question"; the result is reached |
+| AC-11 | US-08 World map | Point at Kazakhstan on the map | "Kazakhstan – Astana" appears in the current language |
+| AC-12 | US-08 World map | Use only the keyboard; press a country in the list under the map | The country is highlighted and its name and capital are shown |
 | AC-13 | US-09 More details | On a subject, hobby or project card, click "Show more" / "More details" or press Enter | The details open |
 | AC-14 | US-09 More details | A project window is open; press Esc or click X | The window closes and focus returns to the button |
 | AC-15 | US-10 Skills playground | The playground is on screen; drag a block | It moves, falls back with gravity and never leaves the box |
@@ -184,7 +188,7 @@ User stories:
 - US-05 As a visitor, I want to contact Madina safely.
 - US-06 As a keyboard or screen-reader user, I want to navigate the site.
 - US-07 As a visitor, I want to know how my data is used.
-- US-08 As a visitor, I want to play a short "Guess the country" quiz, so that I can see one of Madina's hobbies in an interactive way.
+- US-08 As a visitor, I want to explore an interactive world map, so that I can see one of Madina's hobbies (geography) in an interactive way.
 - US-09 As a visitor, I want to open more details about subjects, hobbies and projects, so that the page stays short but I can learn more.
 - US-10 As a visitor, I want to play with my skill blocks, so that I can see the owner's skills in an interactive way.
 
