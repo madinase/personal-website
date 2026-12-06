@@ -513,9 +513,14 @@
             <div class="map-frame" id="world-map" aria-hidden="true">
               <div class="map-tooltip" id="map-tooltip" hidden></div>
             </div>
-            <p class="map-status" id="map-status" role="status" aria-live="polite"></p>
-            <h4 class="more-label" data-i18n="map.listTitle">Countries on the map</h4>
-            <ul class="map-list" id="map-list">
+            <!-- Screen-reader only: announces "Country – Capital" -->
+            <p class="map-status visually-hidden" id="map-status" role="status" aria-live="polite"></p>
+            <button class="toggle-btn map-toggle" type="button" data-accordion
+                    data-label-more="map.showAll" data-label-hide="map.hideAll"
+                    aria-expanded="false" aria-controls="map-list">
+              <span data-i18n="map.showAll">Show all countries (40)</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <ul class="map-list" id="map-list" hidden>
               <li><button class="map-btn" type="button" data-country="kz" aria-pressed="false"><span data-i18n="map.kz.name">Kazakhstan</span></button></li>
               <li><button class="map-btn" type="button" data-country="ru" aria-pressed="false"><span data-i18n="map.ru.name">Russia</span></button></li>
               <li><button class="map-btn" type="button" data-country="cn" aria-pressed="false"><span data-i18n="map.cn.name">China</span></button></li>

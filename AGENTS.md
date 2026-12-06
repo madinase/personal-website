@@ -132,7 +132,9 @@ There is no build step. The files in the repository are exactly the files on the
   Esc closes, background click closes, focus returns to the button that opened the window.
 - The physics canvas is decorative (`aria-hidden="true"`, not focusable). The same skills must stay in the text list `#skills-list`; the block labels are read from that list.
 - The world map SVG is decorative (`aria-hidden="true"`). The same ~40 countries must stay as a list of
-  `<button aria-pressed>` under the map; the result ("Country – Capital") goes to a `role="status"` line.
+  `<button aria-pressed>` under the map, hidden behind the toggle "Show all countries (40)"
+  (`aria-expanded`, `aria-controls`, uses accordion.js). The result ("Country – Capital") goes to a
+  visually hidden `role="status"` line, so screen readers still announce it.
   The SVG is inserted with `DOMParser` + `importNode`, never with `innerHTML`.
 - The grid glow works only with a mouse (`hover: hover` and `pointer: fine`), never on touch screens.
 - Without JavaScript all texts stay readable: opened card texts are shown, and controls that need JS
@@ -174,7 +176,7 @@ There is no build step. The files in the repository are exactly the files on the
 | AC-09 | US-06 Accessible navigation | Use a screen reader | Avatar, icons, photos and the map have meaningful labels or are hidden as decoration |
 | AC-10 | US-07 Privacy info | Open "Contact" | Short privacy statement is shown in the current language |
 | AC-11 | US-08 World map | Point at Kazakhstan on the map | "Kazakhstan – Astana" appears in the current language |
-| AC-12 | US-08 World map | Use only the keyboard; press a country in the list under the map | The country is highlighted and its name and capital are shown |
+| AC-12 | US-08 World map | Use only the keyboard; open the country list and press a country | The country is highlighted and its name and capital are shown |
 | AC-13 | US-09 More details | On a subject, hobby or project card, click "Show more" / "More details" or press Enter | The details open |
 | AC-14 | US-09 More details | A project window is open; press Esc or click X | The window closes and focus returns to the button |
 | AC-15 | US-10 Skills playground | The playground is on screen; drag a block | It moves, falls back with gravity and never leaves the box |

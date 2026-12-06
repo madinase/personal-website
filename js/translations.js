@@ -176,7 +176,8 @@ window.TRANSLATIONS = {
     /* World map (world-map.js) */
     "map.title": "World map",
     "map.hint": "Point at or tap a highlighted country to see its capital.",
-    "map.listTitle": "Countries on the map",
+    "map.showAll": "Show all countries (40)",
+    "map.hideAll": "Hide countries",
     "map.error": "The map could not be loaded. Use the list of countries below.",
     "map.kz.name": "Kazakhstan",
     "map.kz.capital": "Astana",
@@ -505,7 +506,8 @@ window.TRANSLATIONS = {
     /* World map (world-map.js) */
     "map.title": "Карта мира",
     "map.hint": "Наведите курсор на выделенную страну или нажмите на неё, чтобы увидеть столицу.",
-    "map.listTitle": "Страны на карте",
+    "map.showAll": "Показать все страны (40)",
+    "map.hideAll": "Скрыть страны",
     "map.error": "Не удалось загрузить карту. Используйте список стран ниже.",
     "map.kz.name": "Казахстан",
     "map.kz.capital": "Астана",
@@ -834,7 +836,8 @@ window.TRANSLATIONS = {
     /* World map (world-map.js) */
     "map.title": "Әлем картасы",
     "map.hint": "Астанасын көру үшін белгіленген елдің үстіне меңзерді апарыңыз немесе оны басыңыз.",
-    "map.listTitle": "Картадағы елдер",
+    "map.showAll": "Барлық елдерді көрсету (40)",
+    "map.hideAll": "Елдерді жасыру",
     "map.error": "Картаны жүктеу мүмкін болмады. Төмендегі елдер тізімін пайдаланыңыз.",
     "map.kz.name": "Қазақстан",
     "map.kz.capital": "Астана",

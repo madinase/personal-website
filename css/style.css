@@ -958,30 +958,25 @@ html:not(.js) .menu {
   display: none;
 }
 
-.card .map-status {
-  min-height: 1.6em;
-  margin: 0 0 4px;
-  color: var(--text);
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-}
-
 .card .map-error {
   color: var(--muted);
   font-size: 0.9rem;
 }
 
-/* small monospace label above the country list (same look as in the opened cards) */
-.map-card h4.more-label {
-  margin: 8px 0 10px;
-  font-size: 0.78rem;
-  font-weight: 500;
+/* "Show all countries (40)" toggle; the list is hidden until it is opened */
+.map-card .map-toggle {
+  margin-top: 0;
 }
 
 .map-list {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  margin-top: 12px;
+}
+
+.map-list[hidden] {
+  display: none;
 }
 
 .map-btn {
